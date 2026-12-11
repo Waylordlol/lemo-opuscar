@@ -1,6 +1,6 @@
 # Prova: grammatica Bauhaus su fondo verde scuro (ABACO)
 
-**Palette principale: `scuro`** (scelta di Gianluca, 11/12/2026). `crema` resta come alternativa. `classico` e `klein` servono solo per il confronto e non sono ABACO.
+**Palette principale: `v1` «Pieni attenuati» su fondo #0F2929, griglia crema 14%** (scelte di Gianluca, 11/12/2026). `scuro` = pieni accesi, `crema` = alternativa chiara (griglia #C3CDC9). `classico` e `klein` servono solo per il confronto e non sono ABACO.
 
 - `palette.js`: palette con gli stessi ruoli; `PRINCIPALE` indica quella usata quando non si passa `pal`. Si cambia solo questo file.
 - `scena.html?pal=scuro|crema&t=<secondi>`: fotogramma 1080×1920 di una scena di esempio (copertura di un obiettivo: 140.000 € = quadrato di 360 px, 84.000 € coperti = disco di pari area).

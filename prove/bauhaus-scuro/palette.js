@@ -1,6 +1,6 @@
 // Palette ABACO per la grammatica Bauhaus. Cambia solo questo file.
-// PRINCIPALE: 'scuro' (scelta di Gianluca, 11/12/2026). 'crema' resta come alternativa.
-export const PRINCIPALE = 'scuro';
+// PRINCIPALE: 'v1' Pieni attenuati su fondo scuro (scelta di Gianluca, 11/12/2026). 'scuro' = pieni accesi, 'crema' = alternativa chiara.
+export const PRINCIPALE = 'v1'; // «Pieni attenuati», scelta di Gianluca 11/12/2026
 // Stessi ruoli, stessi colori pieni: cambia il fondo e il colore di linee e testi.
 export const PALETTE = {
   crema: {
