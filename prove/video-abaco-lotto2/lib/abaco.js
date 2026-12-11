@@ -4,7 +4,9 @@ export const P = {
   fondo: '#0F2929', crema: '#F4F2EF', suPieno: '#0F2929',
   protagonista: '#208F4C', manca: '#BC6F6F', perno: '#C69D71', campo: '#4F9075', secondario: '#B5FFCF',
   griglia: 'rgba(244,242,239,0.14)',
+  evid: '#6BBC95', // parola detta nei sottotitoli: menta ABACO (11/12/2026, richiesta di Gianluca)
 };
+if (typeof location !== 'undefined') { const q = new URLSearchParams(location.search).get('evid'); if (q) P.evid = '#' + q; }
 // Scala del brand: 140.000 € = quadrato di 360 px (area = cifra)
 export const PX2_PER_EURO = 360 * 360 / 140000;
 export const lato = eur => Math.sqrt(eur * PX2_PER_EURO);
@@ -87,7 +89,7 @@ export function sottotitoli(t, blocks) {
   rect(84, top - SUB.size * 0.82, 6, bottom - top + SUB.size * 1.02, P.protagonista);
   b.lines.forEach((ln, i) => ln.forEach(w => {
     const on = t >= w.start - 0.02 && t < w.end + 0.08;
-    add(`<text x="${(SUB.x + w.x).toFixed(1)}" y="${i ? SUB.y2 : SUB.y1}" font-size="${SUB.size}" font-weight="${on ? 600 : 500}" fill="${P.crema}">${esc(w.text)}</text>`);
+    add(`<text x="${(SUB.x + w.x).toFixed(1)}" y="${i ? SUB.y2 : SUB.y1}" font-size="${SUB.size}" font-weight="${on ? 600 : 500}" fill="${on ? P.evid : P.crema}">${esc(w.text)}</text>`);
   }));
 }
 export function srt(blocks) {
