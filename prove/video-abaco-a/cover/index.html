@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-a/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover 1080×1440: fondo #0F2929 pieno, figura Bauhaus in alto, titolo sotto (prima linea di base y 1146), margini 10%, Manrope 800 crema.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, lato, raggio, esc } from '/prove/video-abaco-a/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = { '1': ['La domanda giusta', 'prima di investire'], '2': ['Un conto', 'non è un piano'], '3': ['Quanto può durare', 'un capitale'] };
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const G = P.griglia;
+if (v === '1') {           // il tempo (triangolo, 20 anni), una sola partenza sotto, l'obiettivo in cima
+  const HY = 900, X0 = 150, L = 720, h = 40 + 0.2 * L;
+  seg(108, HY, 972, HY, 2, G);
+  poly([[X0, HY], [X0 + L, HY], [X0 + L, HY - h]], P.perno);
+  rect(X0 + L - 150 + 48, HY - h - 150, 150, 150, P.campo);
+  seg(108, 440, 972, 440, 2, G);
+  disc(X0 + 300, 440, 14, P.manca);
+} else if (v === '2') {    // un saldo diviso in quattro compiti, quattro tempi
+  const S = lato(9000) * 3.5, SX = 108, SY = 300, R = [340, 420, 500, 580];
+  for (let i = 0; i < 4; i++) rect(SX, SY + i * S / 4 + (i ? 3 : 0), S, S / 4 - (i && i < 3 ? 6 : 3), P.campo);
+  const R0 = SX + S;
+  rect(R0, R[0] - 2.5, 16, 5, P.crema);
+  poly([[R0 + 16, R[1] + 20], [R0 + 60, R[1] + 20], [R0 + 16, R[1] - 24]], P.perno);
+  rect(R0, R[2] - 2.5, 120, 5, P.crema);
+  rect(R0, R[3] - 2.5, 1080 - R0, 5, P.crema);
+  seg(108, SY + S + 80, 972, SY + S + 80, 2, G);
+} else {                   // il capitale, il prelievo, i mille euro tagliati via
+  const K = 1.5, S = lato(100000) * K, SX = 108, HY = 860, SY = HY - S, W6 = S * 0.6;   // tutto 1,5× la scala del brand
+  seg(108, HY, 972, HY, 2, G);
+  rect(SX, SY, W6, S, P.campo); rect(SX + W6 + 12, SY, S - W6, S, P.campo);
+  const R4 = raggio(4000) * K, R1 = raggio(1000) * K, cx = 680, cy = SY + R4;
+  disc(cx, cy, R4, P.protagonista); disc(cx + R4 - R1 - 4, cy, R1, P.fondo);
+  const px = 860, py = cy + 150; disc(px, py, R1, P.protagonista);
+  seg(cx + R4 - R1 - 4, cy - R1, px, py - R1, 2, P.crema); seg(cx + R4 - R1 - 4, cy + R1, px, py + R1, 2, P.crema);
+}
+// titolo: 100 px, fino a 88 px se una riga non entra in 864 px
+const T = TITOLI[v]; let size = 100;
+while (size > 88 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size, w: Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) };
+window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
