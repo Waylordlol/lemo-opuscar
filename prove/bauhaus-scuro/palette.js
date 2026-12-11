@@ -38,3 +38,12 @@ export const PALETTE = {
     manca: '#D5DCEE', costruzione: '#D5DCEE', suPieno: '#F8F7F3',
   },
 };
+
+// Varianti attenuate della scura (proposte 11/12/2026, da scegliere). Pieni = colori ABACO a opacità ridotta sul verde profondo, precalcolati come tinta piena.
+export const ATTENUATE = {
+  v1: {"fondo": "#0F2929", "inchiostro": "#F4F2EF", "secondario": "#B5FFCF", "costruzione": "rgba(244,242,239,0.14)", "suPieno": "#0F2929", "protagonista": "#208F4C", "manca": "#BC6F6F", "perno": "#C69D71", "campo": "#4F9075"}, // Pieni attenuati
+  v2: {"fondo": "#0F2929", "inchiostro": "#F4F2EF", "secondario": "#B5FFCF", "costruzione": "rgba(244,242,239,0.14)", "suPieno": "#0F2929", "protagonista": "#6BBC95", "manca": "#9F6363", "perno": "#A08562", "campo": "#326152", "suCampo": "#F4F2EF"}, // Menta guida
+  v3: {"fondo": "#0F2929", "inchiostro": "#F4F2EF", "secondario": "#B5FFCF", "costruzione": "rgba(244,242,239,0.14)", "suPieno": "#0F2929", "protagonista": "#599F7F", "manca": "#9A6161", "perno": "#897659", "campo": "#1D3F39", "suCampo": "#F4F2EF"}, // Tinte spente
+  v4: {"fondo": "#0F2929", "inchiostro": "#F4F2EF", "secondario": "#B5FFCF", "costruzione": "rgba(244,242,239,0.14)", "suPieno": "#0F2929", "protagonista": "#6BBC95", "manca": "#6B7978", "perno": "#98A2A0", "campo": "#1D3F39", "suCampo": "#F4F2EF"}, // Quasi monocromo
+};
+Object.assign(PALETTE, ATTENUATE);

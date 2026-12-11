@@ -60,7 +60,7 @@ if(mode==='frame'){
   line(t,3.6,4.0,sx+S-12,sy+S-12,626,sy+S-12,2,P.inchiostro);
   rise(t,3.7,640,sy+S-2,24,600,"MANCA",P.inchiostro,{ls:4});
   rise(t,3.8,640,sy+S+50,46,500,"56.000 €",P.inchiostro);
-  rise(t,2.0,sx+110,1186,30,600,"15 ANNI",P.suPieno,{ls:5});
+  rise(t,2.0,sx+110,1186,30,600,"15 ANNI",P.suCampo||P.suPieno,{ls:5});
   // sottotitolo: angolo fisso in basso a destra, dentro l'area sicura
   const sk=mov(ph(t,1.2,1.6)); if(sk>0){add(`<rect x="560" y="${1330-62*sk}" width="6" height="${62*sk}" fill="${P.protagonista}"/>`);}
   rise(t,1.3,586,1312,34,500,"Hai già 6 parti su 10.",P.inchiostro);
