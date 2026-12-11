@@ -1,8 +1,8 @@
 # Prova: grammatica Bauhaus su fondo verde scuro (ABACO)
 
-Prova, non adottata. La bozza crema resta invariata.
+**Palette principale: `scuro`** (scelta di Gianluca, 11/12/2026). `crema` resta come alternativa. `classico` e `klein` servono solo per il confronto e non sono ABACO.
 
-- `palette.js`: due palette con gli stessi ruoli, `crema` e `scuro`. Si cambia solo questo file.
+- `palette.js`: palette con gli stessi ruoli; `PRINCIPALE` indica quella usata quando non si passa `pal`. Si cambia solo questo file.
 - `scena.html?pal=scuro|crema&t=<secondi>`: fotogramma 1080×1920 di una scena di esempio (copertura di un obiettivo: 140.000 € = quadrato di 360 px, 84.000 € coperti = disco di pari area).
 - `scena.html?pal=...&mode=cover`: cover 1080×1440.
 - `shot.cjs '<jobs json>'`: render con Playwright (serve `fonts/Manrope.ttf`, Manrope variabile OFL, non incluso).

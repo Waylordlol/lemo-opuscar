@@ -1,4 +1,6 @@
-// Due palette ABACO per la grammatica Bauhaus. Cambia solo questo file.
+// Palette ABACO per la grammatica Bauhaus. Cambia solo questo file.
+// PRINCIPALE: 'scuro' (scelta di Gianluca, 11/12/2026). 'crema' resta come alternativa.
+export const PRINCIPALE = 'scuro';
 // Stessi ruoli, stessi colori pieni: cambia il fondo e il colore di linee e testi.
 export const PALETTE = {
   crema: {
@@ -22,5 +24,17 @@ export const PALETTE = {
     manca: '#FF8A8A',
     costruzione: 'rgba(244,242,239,0.14)', // crema 14%, come --ab-line
     suPieno: '#0F2929',    // sui pieni il testo resta verde profondo in entrambe
+  },
+  // Solo per confronto, NON ABACO: Bauhaus classico (primari su carta)
+  classico: {
+    fondo: '#F2EBDD', inchiostro: '#1A1A1A', campo: '#F2C230',
+    protagonista: '#1F4FA3', perno: '#1A1A1A', secondario: '#E8DCC2',
+    manca: '#D6342C', costruzione: '#C9BFA9', suPieno: '#1A1A1A',
+  },
+  // Solo per confronto, NON ABACO: palette «Klein» della demo bauhaus-shapes
+  klein: {
+    fondo: '#F8F7F3', inchiostro: '#161C3A', campo: '#2138C8',
+    protagonista: '#0E9F7A', perno: '#F4E04D', secondario: '#D5DCEE',
+    manca: '#D5DCEE', costruzione: '#D5DCEE', suPieno: '#F8F7F3',
   },
 };
