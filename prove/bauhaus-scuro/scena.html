@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#000}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+import {PALETTE} from './palette.js';
+const q=new URLSearchParams(location.search);
+const P=PALETTE[q.get('pal')||'scuro'];
+const mode=q.get('mode')||'frame';
+const s=document.getElementById('s');
+const cl=(x)=>Math.max(0,Math.min(1,x));
+// curve di brand: rivelazione (0.16,1,0.3,1), spostamento (0.65,0,0.35,1)
+function bez(x1,y1,x2,y2){return t=>{if(t<=0)return 0;if(t>=1)return 1;let lo=0,hi=1,u=t;for(let i=0;i<30;i++){u=(lo+hi)/2;const x=3*(1-u)**2*u*x1+3*(1-u)*u*u*x2+u**3;if(x<t)lo=u;else hi=u;}return 3*(1-u)**2*u*y1+3*(1-u)*u*u*y2+u**3;}}
+const rev=bez(.16,1,.3,1), mov=bez(.65,0,.35,1);
+const ph=(t,a,b)=>cl((t-a)/(b-a));
+let h='';
+const add=x=>h+=x;
+function rise(t,a,x,y,size,w,txt,fill,opts={}){ // testo che sale da una fessura
+  const k=rev(ph(t,a,a+0.6)); const dy=(1-k)*size*1.1;
+  const id='c'+Math.random().toString(36).slice(2);
+  const anchor=opts.anchor||'start', ls=opts.ls||0;
+  add(`<clipPath id="${id}"><rect x="0" y="${y-size*1.05}" width="1080" height="${size*1.3}"/></clipPath>`);
+  add(`<text clip-path="url(#${id})" x="${x}" y="${y+dy}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}" letter-spacing="${ls}">${txt}</text>`);
+}
+function line(t,a,b,x1,y1,x2,y2,w,c){const k=mov(ph(t,a,b));if(k<=0)return;add(`<line x1="${x1}" y1="${y1}" x2="${x1+(x2-x1)*k}" y2="${y1+(y2-y1)*k}" stroke="${c}" stroke-width="${w}" stroke-linecap="butt"/>`);}
+// griglia che si traccia (0–1.2 s) e si ritira (4.6–5.4 s) da un capo all'altro
+function grid(t,lines){lines.forEach(([x1,y1,x2,y2],i)=>{const a=i*0.08,k=mov(ph(t,a,a+0.7)),r=mov(ph(t,4.6+i*0.05,5.3+i*0.05));if(k<=0||r>=1)return;const sx=x1+(x2-x1)*r,sy=y1+(y2-y1)*r,ex=x1+(x2-x1)*k,ey=y1+(y2-y1)*k;add(`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${P.costruzione}" stroke-width="2"/>`);});}
+
+if(mode==='frame'){
+  const t=parseFloat(q.get('t')??'99');
+  s.setAttribute('width',1080);s.setAttribute('height',1920);s.setAttribute('viewBox','0 0 1080 1920');
+  add(`<rect width="1080" height="1920" fill="${P.fondo}"/>`);
+  // scala: 140.000 € = quadrato di 360 px di lato (area = cifra)
+  const S=360, A=S*S, cx=330, cy=820, sx=cx-S/2, sy=cy-S/2;
+  const r=Math.sqrt(A*84/140/Math.PI); // 84.000 € coperti -> disco
+  grid(t,[[84,sy,600,sy],[84,cy,600,cy],[84,sy+S,600,sy+S],[sx,620,sx,1100],[cx,620,cx,1100],[sx+S,620,sx+S,1100],[600,620,600,1100]]);
+  // campo: piano dell'orizzonte, una sola grande area, esce dal quadro a destra
+  const fk=mov(ph(t,0.6,1.5)); add(`<rect x="${84}" y="1110" width="${(1080-84)*fk}" height="120" fill="${P.campo}"/>`);
+  // perno: triangolo = tempo
+  const tk=rev(ph(t,1.4,2.0)); if(tk>0) add(`<polygon points="${sx},1110 ${sx+90*tk},1110 ${sx},${1110-90*tk}" fill="${P.perno}"/>`);
+  // obiettivo: quadrato. il rosso che resta visibile = quanto manca
+  const qk=mov(ph(t,1.0,1.8)); if(qk>0) add(`<rect x="${sx-(1-qk)*700}" y="${sy}" width="${S}" height="${S}" fill="${P.manca}"/>`);
+  // coperto: disco che cresce dal centro (area proporzionale)
+  const dk=rev(ph(t,2.0,3.0)); if(dk>0) add(`<circle cx="${cx}" cy="${cy}" r="${r*Math.sqrt(dk)}" fill="${P.protagonista}"/>`);
+  if(dk>0.9){add(`<line x1="${cx-10}" y1="${cy}" x2="${cx+10}" y2="${cy}" stroke="${P.suPieno}" stroke-width="2"/><line x1="${cx}" y1="${cy-10}" x2="${cx}" y2="${cy+10}" stroke="${P.suPieno}" stroke-width="2"/>`);}
+  // numero chiave e righe
+  rise(t,0.3,84,330,26,600,"COPERTURA DELL’OBIETTIVO",P.inchiostro,{ls:5});
+  rise(t,3.2,84,530,190,800,"6 su 10",P.inchiostro,{ls:-6});
+  rise(t,3.5,84,600,32,300,"capitale di oggi sull’obiettivo",P.inchiostro,{ls:4});
+  // richiami: linee 2 px e cifre nella colonna destra
+  line(t,2.4,2.8,sx+S,sy,626,sy,2,P.inchiostro);
+  rise(t,2.5,640,sy+10,24,600,"OBIETTIVO",P.inchiostro,{ls:4});
+  rise(t,2.6,640,sy+62,46,500,"140.000 €",P.inchiostro);
+  line(t,3.0,3.4,cx+r*0.71,cy+r*0.71*-1+0,626,cy-60,2,P.inchiostro);
+  rise(t,3.1,640,cy-50,24,600,"COPERTO",P.inchiostro,{ls:4});
+  rise(t,3.2,640,cy+2,46,500,"84.000 €",P.inchiostro);
+  line(t,3.6,4.0,sx+S-12,sy+S-12,626,sy+S-12,2,P.inchiostro);
+  rise(t,3.7,640,sy+S-2,24,600,"MANCA",P.inchiostro,{ls:4});
+  rise(t,3.8,640,sy+S+50,46,500,"56.000 €",P.inchiostro);
+  rise(t,2.0,sx+110,1186,30,600,"15 ANNI",P.suPieno,{ls:5});
+  // sottotitolo: angolo fisso in basso a destra, dentro l'area sicura
+  const sk=mov(ph(t,1.2,1.6)); if(sk>0){add(`<rect x="560" y="${1330-62*sk}" width="6" height="${62*sk}" fill="${P.protagonista}"/>`);}
+  rise(t,1.3,586,1312,34,500,"Hai già 6 parti su 10.",P.inchiostro);
+  rise(t,1.3,84,1312,20,500,"Ipotesi di esempio.",P.inchiostro,{ls:2});
+}else{ // cover 1080x1440
+  s.setAttribute('width',1080);s.setAttribute('height',1440);s.setAttribute('viewBox','0 0 1080 1440');
+  add(`<rect width="1080" height="1440" fill="${P.fondo}"/>`);
+  const S=420,cx=540,cy=560,r=Math.sqrt(S*S*0.6/Math.PI);
+  add(`<line x1="108" y1="${cy}" x2="972" y2="${cy}" stroke="${P.costruzione}" stroke-width="2"/><line x1="${cx}" y1="144" x2="${cx}" y2="${cy+S/2+60}" stroke="${P.costruzione}" stroke-width="2"/>`);
+  add(`<rect x="${cx-S/2}" y="${cy-S/2}" width="${S}" height="${S}" fill="${P.manca}"/>`);
+  add(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${P.protagonista}"/>`);
+  add(`<polygon points="${cx-S/2-150},${cy+S/2} ${cx-S/2-30},${cy+S/2} ${cx-S/2-150},${cy+S/2-120}" fill="${P.perno}"/>`);
+  add(`<rect x="108" y="${cy+S/2}" width="${972-108}" height="18" fill="${P.campo}"/>`);
+  add(`<text x="108" y="1146" font-size="100" font-weight="800" letter-spacing="-4" fill="${P.inchiostro}">Quanto del tuo</text><text x="108" y="1256" font-size="100" font-weight="800" letter-spacing="-4" fill="${P.inchiostro}">obiettivo è coperto</text>`);
+}
+s.innerHTML=h;
+await document.fonts.ready; window.READY=true;
+</script></body></html>
