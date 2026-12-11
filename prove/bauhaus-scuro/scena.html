@@ -6,9 +6,9 @@ svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
 </style></head><body>
 <svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
 <script type="module">
-import {PALETTE} from './palette.js';
+import {PALETTE,PRINCIPALE} from './palette.js';
 const q=new URLSearchParams(location.search);
-const P=PALETTE[q.get('pal')||'scuro'];
+const P=PALETTE[q.get('pal')||PRINCIPALE];
 const mode=q.get('mode')||'frame';
 const s=document.getElementById('s');
 const cl=(x)=>Math.max(0,Math.min(1,x));
