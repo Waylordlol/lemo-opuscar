@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-lotto2/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover 1080×1440: fondo #0F2929 pieno, figura Bauhaus in alto, titolo sotto (prima linea di base y 1146), margini 10%, Manrope 800 crema.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, lato, raggio, esc } from '/prove/video-abaco-lotto2/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = { 'a': ['Il costo', 'che non guardi'], 'b': ['Quanto dura', 'un ribasso'], 'c': ['Un desiderio', 'non è un obiettivo'] };
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const G = P.griglia;
+if (v === 'b') {           // il capitale che perde un terzo e il tempo, quasi 13 anni, per tornare
+  const K = 1.4, S100 = lato(100000) * K, S66 = lato(66000) * K, SX = 108, HB = 700;
+  rect(SX, HB - S100, S100, S100 - S66, P.manca); rect(SX + S66, HB - S66, S100 - S66, S66, P.manca);
+  rect(SX, HB - S66, S66, S66, P.protagonista);
+  const L = 153 * 5.6, y = 960; poly([[SX, y], [SX + L, y], [SX + L, y - (20 + 0.1 * L)]], P.perno);
+  const L2 = 32 * 5.6, y2 = 820; poly([[SX, y2], [SX + L2, y2], [SX + L2, y2 - (20 + 0.1 * L2)]], P.perno);
+} else if (v === 'a') {    // dieci anni di abbonamenti: un rettangolo per anno, il singolo mese in perno
+  const bw = 160, bh = 120, g = 10, BY = 900, SX = 108;
+  for (let y = 0; y < 10; y++) { const col = y % 5, row = Math.floor(y / 5); rect(SX + col * (bw + g), BY - (row + 1) * bh - row * g, bw, bh, P.protagonista); }
+  const W = 5 * bw + 4 * g, H = 2 * bh + g;
+  seg(SX, BY - H - 14, SX + W, BY - H - 14, 5, P.crema); seg(SX + W, BY - H - 14, SX + W, BY, 5, P.crema);
+  seg(SX + W, BY, SX, BY, 5, P.crema); seg(SX, BY, SX, BY - H - 14, 5, P.crema);
+  const s1 = Math.sqrt(15 * 500) * 0.2; rect(SX, BY - s1, s1, s1, P.perno);
+} else {                   // l'anticipo diviso in mesi e le due rate: la metà in più
+  const S = lato(40000) * 2.5 * 0.95, SX = 108, BY = 940, CW = S / 12;
+  rect(SX, BY - S, S, S, P.protagonista);
+  for (let i = 1; i < 12; i++) seg(SX + i * CW, BY, SX + i * CW, BY - S, 2, P.fondo);
+  for (let j = 1; j < 6; j++) seg(SX, BY - j * S / 6, SX + S, BY - j * S / 6, 2, P.fondo);
+  const RX = 660, w = CW * 4, h1 = S / 6 * 4 * 0.75, h2 = S / 4 * 4 * 0.75;
+  rect(RX, BY - h1, w * 0.75, h1, P.protagonista);
+  rect(RX + w * 0.75 + 8, BY - h1, w * 0.75, h1, P.protagonista); rect(RX + w * 0.75 + 8, BY - h2, w * 0.75, h2 - h1, P.perno);
+}
+// titolo: 100 px, fino a 88 px se una riga non entra in 864 px
+const T = TITOLI[v]; let size = 100;
+while (size > 88 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size, w: Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) };
+window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
