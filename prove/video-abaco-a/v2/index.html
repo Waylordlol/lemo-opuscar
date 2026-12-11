@@ -8,6 +8,7 @@ svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
 <script type="module">
 import { avvia } from '/prove/video-abaco-a/lib/abaco.js';
 import { scena, DUR } from './scena.js';
-const words = (await (await fetch('/prove/video-abaco-a/lib/w2.json')).json()).words;
-await avvia({ dur: DUR, words, scena });
+const vecchie = (await (await fetch('/prove/video-abaco-a/lib/w2.json')).json()).words;
+const words = (await (await fetch('/prove/video-abaco-a/lib/n2.json')).json()).words;
+await avvia({ dur: DUR, words, vecchie, scena });
 </script></body></html>

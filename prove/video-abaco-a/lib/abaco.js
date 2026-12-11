@@ -97,7 +97,16 @@ export function srt(blocks) {
 }
 
 // —— pagina ——
-export async function avvia({ dur, words, off = 0.25, scena, w = 1080, h = 1920 }) {
+// le scene sono scritte sui tempi della prima voce: con una voce nuova si rimappa il tempo parola per parola
+export function mappa(nuove, vecchie) {
+  const A = nuove.filter(w => w.type === 'word').map(w => w.start), B = vecchie.filter(w => w.type === 'word').map(w => w.start);
+  A.push(nuove[nuove.length - 1].end); B.push(vecchie[vecchie.length - 1].end);
+  return t => { if (t <= A[0]) return t - A[0] + B[0]; const n = A.length - 1; if (t >= A[n]) return t - A[n] + B[n];
+    let i = 0; while (A[i + 1] < t) i++; return B[i] + (t - A[i]) * (B[i + 1] - B[i]) / (A[i + 1] - A[i]); };
+}
+export async function avvia({ dur, words, vecchie, off = 0.25, scena, w = 1080, h = 1920 }) {
+  if (vecchie) { const m = mappa(words, vecchie), coda = dur - off - vecchie[vecchie.length - 1].end;
+    dur = Math.round((off + words[words.length - 1].end + coda) * 30) / 30; const sc = scena; scena = (tv, t) => sc(m(tv), t); }
   const svg = document.getElementById('s');
   svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
   await Promise.all([300, 500, 600, 800].map(p => document.fonts.load(`${p} 40px Manrope`)));
