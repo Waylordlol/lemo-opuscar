@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover lotto 5 (breve, medio, lungo; mappa v3). 1080×1440: fondo #0F2929 pieno, figura in alto (y 300–980), titolo sotto (linea di base y 1146), margini 10%, Manrope 800 crema, niente numeri.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = {
+  1: ['Il raddoppio', 'dipende dal tasso'],
+  2: ['Il prezzo', 'dei soldi fermi'],
+  3: ['Una vecchiaia più', 'lunga da finanziare'],
+};
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const X = 108, TOP = 300, BOT = 980, W = 864;
+const box = (x, y, s, w, c) => { seg(x, y, x + s, y, w, c); seg(x + s, y, x + s, y + s, w, c); seg(x + s, y + s, x, y + s, w, c); seg(x, y + s, x, y, w, c); };
+if (v === '1') {            // borsa 10% contro conto 0,26%: area = tasso
+  const R = 330, r = R * Math.sqrt(0.26 / 10), cy = 640;
+  disc(X + R, cy, R, P.protagonista); disc(X + 2 * R + 90 + r, cy + R - r, r, P.perno);
+} else if (v === '2') {     // 100 € del 2003 = cornice; oggi valgono 68 €
+  const S = 640, s = S * Math.sqrt(0.68);
+  box(X, BOT - S, S, 4, P.crema); rect(X, BOT - s, s, s, P.protagonista);
+} else {                    // 21 anni dopo i 65 (triangolo = tempo): 13 in buona salute, il resto no
+  const w = W, h = 560, a = 13.1 / 21.4, x13 = X + w * a;
+  poly([[X, BOT], [X + w, BOT], [X, BOT - h]], P.protagonista);
+  poly([[x13, BOT], [X + w, BOT], [x13, BOT - h * (1 - a)]], P.manca);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>

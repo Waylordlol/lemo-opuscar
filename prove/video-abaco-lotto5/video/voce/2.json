@@ -1,0 +1,574 @@
+{
+"words": [
+{
+"text": "Ottocentottantanove",
+"type": "word",
+"start": 0.08,
+"end": 1.28
+},
+{
+"text": "miliardi.",
+"type": "word",
+"start": 1.36,
+"end": 2.16
+},
+{
+"text": "Sono",
+"type": "word",
+"start": 2.4,
+"end": 2.56
+},
+{
+"text": "i",
+"type": "word",
+"start": 2.6,
+"end": 2.64
+},
+{
+"text": "soldi",
+"type": "word",
+"start": 2.72,
+"end": 2.96
+},
+{
+"text": "che",
+"type": "word",
+"start": 3.04,
+"end": 3.08
+},
+{
+"text": "le",
+"type": "word",
+"start": 3.12,
+"end": 3.2
+},
+{
+"text": "famiglie",
+"type": "word",
+"start": 3.28,
+"end": 3.68
+},
+{
+"text": "tengono",
+"type": "word",
+"start": 3.76,
+"end": 4.16
+},
+{
+"text": "fermi",
+"type": "word",
+"start": 4.24,
+"end": 4.48
+},
+{
+"text": "sul",
+"type": "word",
+"start": 4.533,
+"end": 4.64
+},
+{
+"text": "conto",
+"type": "word",
+"start": 4.76,
+"end": 4.88
+},
+{
+"text": "corrente.",
+"type": "word",
+"start": 4.96,
+"end": 5.68
+},
+{
+"text": "Per",
+"type": "word",
+"start": 5.989,
+"end": 6.0
+},
+{
+"text": "le",
+"type": "word",
+"start": 6.08,
+"end": 6.16
+},
+{
+"text": "famiglie",
+"type": "word",
+"start": 6.24,
+"end": 6.56
+},
+{
+"text": "meno",
+"type": "word",
+"start": 6.68,
+"end": 6.8
+},
+{
+"text": "ricche",
+"type": "word",
+"start": 6.88,
+"end": 7.28
+},
+{
+"text": "sono",
+"type": "word",
+"start": 7.36,
+"end": 7.6
+},
+{
+"text": "quasi",
+"type": "word",
+"start": 7.64,
+"end": 7.92
+},
+{
+"text": "tutto",
+"type": "word",
+"start": 7.96,
+"end": 8.16
+},
+{
+"text": "ciò",
+"type": "word",
+"start": 8.24,
+"end": 8.36
+},
+{
+"text": "che",
+"type": "word",
+"start": 8.4,
+"end": 8.48
+},
+{
+"text": "hanno",
+"type": "word",
+"start": 8.533,
+"end": 8.64
+},
+{
+"text": "da",
+"type": "word",
+"start": 8.72,
+"end": 8.8
+},
+{
+"text": "parte.",
+"type": "word",
+"start": 8.96,
+"end": 9.68
+},
+{
+"text": "Nove",
+"type": "word",
+"start": 9.72,
+"end": 9.92
+},
+{
+"text": "euro",
+"type": "word",
+"start": 10.08,
+"end": 10.32
+},
+{
+"text": "su",
+"type": "word",
+"start": 10.4,
+"end": 10.48
+},
+{
+"text": "dieci.",
+"type": "word",
+"start": 10.56,
+"end": 11.12
+},
+{
+"text": "E",
+"type": "word",
+"start": 11.429,
+"end": 11.44
+},
+{
+"text": "oggi",
+"type": "word",
+"start": 11.52,
+"end": 11.92
+},
+{
+"text": "il",
+"type": "word",
+"start": 12.0,
+"end": 12.16
+},
+{
+"text": "conto",
+"type": "word",
+"start": 12.28,
+"end": 12.4
+},
+{
+"text": "rende",
+"type": "word",
+"start": 12.48,
+"end": 12.8
+},
+{
+"text": "zero",
+"type": "word",
+"start": 12.88,
+"end": 13.04
+},
+{
+"text": "virgola",
+"type": "word",
+"start": 13.2,
+"end": 13.52
+},
+{
+"text": "ventisei",
+"type": "word",
+"start": 13.64,
+"end": 13.96
+},
+{
+"text": "per",
+"type": "word",
+"start": 14.0,
+"end": 14.16
+},
+{
+"text": "cento,",
+"type": "word",
+"start": 14.24,
+"end": 14.84
+},
+{
+"text": "mentre",
+"type": "word",
+"start": 14.88,
+"end": 15.08
+},
+{
+"text": "i",
+"type": "word",
+"start": 15.12,
+"end": 15.2
+},
+{
+"text": "prezzi",
+"type": "word",
+"start": 15.32,
+"end": 15.76
+},
+{
+"text": "salgono",
+"type": "word",
+"start": 15.84,
+"end": 16.24
+},
+{
+"text": "del",
+"type": "word",
+"start": 16.36,
+"end": 16.48
+},
+{
+"text": "cinque",
+"type": "word",
+"start": 16.6,
+"end": 16.8
+},
+{
+"text": "virgola",
+"type": "word",
+"start": 16.88,
+"end": 17.28
+},
+{
+"text": "sei.",
+"type": "word",
+"start": 17.36,
+"end": 17.94
+},
+{
+"text": "Ma",
+"type": "word",
+"start": 18.08,
+"end": 18.16
+},
+{
+"text": "non",
+"type": "word",
+"start": 18.24,
+"end": 18.32
+},
+{
+"text": "è",
+"type": "word",
+"start": 18.4,
+"end": 18.44
+},
+{
+"text": "un",
+"type": "word",
+"start": 18.48,
+"end": 18.56
+},
+{
+"text": "anno",
+"type": "word",
+"start": 18.68,
+"end": 18.8
+},
+{
+"text": "storto.",
+"type": "word",
+"start": 18.88,
+"end": 19.61
+},
+{
+"text": "Dal",
+"type": "word",
+"start": 19.68,
+"end": 19.84
+},
+{
+"text": "duemilatre,",
+"type": "word",
+"start": 19.88,
+"end": 20.6
+},
+{
+"text": "chi",
+"type": "word",
+"start": 20.64,
+"end": 20.72
+},
+{
+"text": "ha",
+"type": "word",
+"start": 20.76,
+"end": 20.8
+},
+{
+"text": "tenuto",
+"type": "word",
+"start": 20.88,
+"end": 21.2
+},
+{
+"text": "la",
+"type": "word",
+"start": 21.24,
+"end": 21.28
+},
+{
+"text": "riserva",
+"type": "word",
+"start": 21.4,
+"end": 21.68
+},
+{
+"text": "sul",
+"type": "word",
+"start": 21.76,
+"end": 21.92
+},
+{
+"text": "conto",
+"type": "word",
+"start": 22.16,
+"end": 22.4
+},
+{
+"text": "ha",
+"type": "word",
+"start": 22.48,
+"end": 22.52
+},
+{
+"text": "avuto",
+"type": "word",
+"start": 22.56,
+"end": 22.88
+},
+{
+"text": "in",
+"type": "word",
+"start": 22.92,
+"end": 22.96
+},
+{
+"text": "media",
+"type": "word",
+"start": 23.04,
+"end": 23.44
+},
+{
+"text": "zero",
+"type": "word",
+"start": 23.52,
+"end": 23.68
+},
+{
+"text": "virgola",
+"type": "word",
+"start": 23.76,
+"end": 24.16
+},
+{
+"text": "trentasette",
+"type": "word",
+"start": 24.24,
+"end": 24.68
+},
+{
+"text": "all'anno.",
+"type": "word",
+"start": 24.72,
+"end": 25.53
+},
+{
+"text": "I",
+"type": "word",
+"start": 25.6,
+"end": 25.68
+},
+{
+"text": "prezzi,",
+"type": "word",
+"start": 25.8,
+"end": 26.16
+},
+{
+"text": "intanto,",
+"type": "word",
+"start": 26.24,
+"end": 26.76
+},
+{
+"text": "sono",
+"type": "word",
+"start": 26.8,
+"end": 27.04
+},
+{
+"text": "saliti",
+"type": "word",
+"start": 27.12,
+"end": 27.36
+},
+{
+"text": "del",
+"type": "word",
+"start": 27.48,
+"end": 27.6
+},
+{
+"text": "cinquantanove",
+"type": "word",
+"start": 27.72,
+"end": 28.32
+},
+{
+"text": "per",
+"type": "word",
+"start": 28.4,
+"end": 28.56
+},
+{
+"text": "cento.",
+"type": "word",
+"start": 28.64,
+"end": 29.29
+},
+{
+"text": "Quindi",
+"type": "word",
+"start": 29.36,
+"end": 29.84
+},
+{
+"text": "cento",
+"type": "word",
+"start": 29.96,
+"end": 30.16
+},
+{
+"text": "euro",
+"type": "word",
+"start": 30.24,
+"end": 30.48
+},
+{
+"text": "del",
+"type": "word",
+"start": 30.56,
+"end": 30.64
+},
+{
+"text": "duemilatre,",
+"type": "word",
+"start": 30.68,
+"end": 31.387
+},
+{
+"text": "lasciati",
+"type": "word",
+"start": 31.413,
+"end": 31.76
+},
+{
+"text": "lì,",
+"type": "word",
+"start": 31.8,
+"end": 32.187
+},
+{
+"text": "ne",
+"type": "word",
+"start": 32.213,
+"end": 32.24
+},
+{
+"text": "valgono",
+"type": "word",
+"start": 32.32,
+"end": 32.72
+},
+{
+"text": "sessantotto.",
+"type": "word",
+"start": 32.84,
+"end": 33.852
+},
+{
+"text": "Ferma,",
+"type": "word",
+"start": 34.0,
+"end": 34.68
+},
+{
+"text": "la",
+"type": "word",
+"start": 34.72,
+"end": 34.8
+},
+{
+"text": "riserva",
+"type": "word",
+"start": 34.92,
+"end": 35.28
+},
+{
+"text": "perde",
+"type": "word",
+"start": 35.36,
+"end": 35.52
+},
+{
+"text": "valore.",
+"type": "word",
+"start": 35.6,
+"end": 36.16
+}
+]
+}
