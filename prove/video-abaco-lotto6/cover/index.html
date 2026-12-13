@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover lotto 6 (breve, medio, lungo; mappa v3). 1080×1440: fondo #0F2929 pieno, figura in alto (y 300–980), titolo sotto (linea di base y 1146), margini 10%, Manrope 800 crema, niente numeri.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = {
+  1: ['Quanto mettono', 'da parte gli italiani?'],
+  2: ['Quanto dura', 'la tappa dei figli?'],
+  3: ['Si può crescere', 'senza cadute?'],
+};
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const X = 108, TOP = 300, BOT = 980, W = 864;
+const box = (x, y, s, w, c) => { seg(x, y, x + s, y, w, c); seg(x + s, y, x + s, y + s, w, c); seg(x + s, y + s, x, y + s, w, c); seg(x, y + s, x, y, w, c); };
+if (v === '1') {            // 100 € di reddito: 11 messi da parte oggi, 11 in più nel 1995
+  const c = 56, g = 10, x0 = X + (W - (10 * c + 9 * g)) / 2, y0 = TOP + 10;
+  for (let i = 0; i < 100; i++) { const x = x0 + (i % 10) * (c + g), y = y0 + Math.floor(i / 10) * (c + g);
+    rect(x, y, c, c, i < 11 ? P.protagonista : i < 22 ? P.manca : P.griglia); }
+} else if (v === '2') {     // età dei figli (triangolo = tempo): fascia del nido, Italia piena, Europa contorno
+  const PX = W / 32, h = 600 / 32, T = 30.2, E = 26.3, f = 3 / T;
+  poly([[X, BOT], [X + T * PX, BOT], [X, BOT - T * h]], P.protagonista);
+  poly([[X, BOT], [X + 3 * PX, BOT], [X + 3 * PX, BOT - T * h * (1 - f)], [X, BOT - T * h]], P.perno);
+  add(`<polygon points="${X},${BOT} ${X + E * PX},${BOT} ${X},${BOT - E * h}" fill="none" stroke="${P.crema}" stroke-width="5"/>`);
+} else {                    // 100 $ del 1928 oggi: borsa, titoli, case (area = valore)
+  const L = 660, V = [1157009, 7718, 5626], C = [P.protagonista, P.perno, P.campo]; let x = X;
+  V.forEach((v, i) => { const l = L * Math.sqrt(v / V[0]); rect(x, BOT - l, l, l, C[i]); x += l + 26; });
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>

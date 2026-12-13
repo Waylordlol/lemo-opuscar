@@ -1,0 +1,766 @@
+{
+"words": [
+{
+"text": "Dal",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "duemiladiciannove",
+"type": "word",
+"start": 0.28,
+"end": 1.12
+},
+{
+"text": "al",
+"type": "word",
+"start": 1.2,
+"end": 1.36
+},
+{
+"text": "duemilaventicinque,",
+"type": "word",
+"start": 1.413,
+"end": 2.44
+},
+{
+"text": "in",
+"type": "word",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "Italia,",
+"type": "word",
+"start": 2.72,
+"end": 3.32
+},
+{
+"text": "il",
+"type": "word",
+"start": 3.36,
+"end": 3.52
+},
+{
+"text": "cibo",
+"type": "word",
+"start": 3.56,
+"end": 3.76
+},
+{
+"text": "è",
+"type": "word",
+"start": 3.84,
+"end": 3.88
+},
+{
+"text": "rincarato",
+"type": "word",
+"start": 3.92,
+"end": 4.48
+},
+{
+"text": "di",
+"type": "word",
+"start": 4.56,
+"end": 4.64
+},
+{
+"text": "quasi",
+"type": "word",
+"start": 4.72,
+"end": 4.96
+},
+{
+"text": "un",
+"type": "word",
+"start": 5.04,
+"end": 5.12
+},
+{
+"text": "terzo.",
+"type": "word",
+"start": 5.28,
+"end": 5.8
+},
+{
+"text": "I",
+"type": "word",
+"start": 6.08,
+"end": 6.16
+},
+{
+"text": "prezzi",
+"type": "word",
+"start": 6.24,
+"end": 6.4
+},
+{
+"text": "in",
+"type": "word",
+"start": 6.48,
+"end": 6.56
+},
+{
+"text": "generale,",
+"type": "word",
+"start": 6.76,
+"end": 7.227
+},
+{
+"text": "nello",
+"type": "word",
+"start": 7.253,
+"end": 7.44
+},
+{
+"text": "stesso",
+"type": "word",
+"start": 7.52,
+"end": 7.84
+},
+{
+"text": "periodo,",
+"type": "word",
+"start": 8.0,
+"end": 8.507
+},
+{
+"text": "di",
+"type": "word",
+"start": 8.533,
+"end": 8.56
+},
+{
+"text": "un",
+"type": "word",
+"start": 8.64,
+"end": 8.72
+},
+{
+"text": "quinto.",
+"type": "word",
+"start": 8.8,
+"end": 9.53
+},
+{
+"text": "E",
+"type": "word",
+"start": 9.6,
+"end": 9.68
+},
+{
+"text": "nel",
+"type": "word",
+"start": 9.76,
+"end": 9.84
+},
+{
+"text": "duemilaventicinque",
+"type": "word",
+"start": 9.88,
+"end": 10.96
+},
+{
+"text": "il",
+"type": "word",
+"start": 11.04,
+"end": 11.2
+},
+{
+"text": "cibo",
+"type": "word",
+"start": 11.24,
+"end": 11.44
+},
+{
+"text": "è",
+"type": "word",
+"start": 11.52,
+"end": 11.56
+},
+{
+"text": "salito",
+"type": "word",
+"start": 11.6,
+"end": 11.92
+},
+{
+"text": "ancora",
+"type": "word",
+"start": 12.04,
+"end": 12.32
+},
+{
+"text": "del",
+"type": "word",
+"start": 12.44,
+"end": 12.56
+},
+{
+"text": "tre",
+"type": "word",
+"start": 12.6,
+"end": 12.64
+},
+{
+"text": "per",
+"type": "word",
+"start": 12.72,
+"end": 12.96
+},
+{
+"text": "cento,",
+"type": "word",
+"start": 13.12,
+"end": 13.707
+},
+{
+"text": "quasi",
+"type": "word",
+"start": 13.733,
+"end": 14.0
+},
+{
+"text": "il",
+"type": "word",
+"start": 14.08,
+"end": 14.16
+},
+{
+"text": "doppio",
+"type": "word",
+"start": 14.2,
+"end": 14.48
+},
+{
+"text": "del",
+"type": "word",
+"start": 14.56,
+"end": 14.64
+},
+{
+"text": "resto.",
+"type": "word",
+"start": 14.72,
+"end": 15.53
+},
+{
+"text": "Ma",
+"type": "word",
+"start": 15.6,
+"end": 15.68
+},
+{
+"text": "luce",
+"type": "word",
+"start": 15.76,
+"end": 16.0
+},
+{
+"text": "e",
+"type": "word",
+"start": 16.04,
+"end": 16.08
+},
+{
+"text": "gas,",
+"type": "word",
+"start": 16.16,
+"end": 16.72
+},
+{
+"text": "nel",
+"type": "word",
+"start": 16.8,
+"end": 16.88
+},
+{
+"text": "duemilaventidue,",
+"type": "word",
+"start": 16.92,
+"end": 18.0
+},
+{
+"text": "costavano",
+"type": "word",
+"start": 18.08,
+"end": 18.48
+},
+{
+"text": "quasi",
+"type": "word",
+"start": 18.52,
+"end": 18.8
+},
+{
+"text": "il",
+"type": "word",
+"start": 18.88,
+"end": 18.96
+},
+{
+"text": "doppio",
+"type": "word",
+"start": 19.0,
+"end": 19.36
+},
+{
+"text": "del",
+"type": "word",
+"start": 19.44,
+"end": 19.52
+},
+{
+"text": "duemiladiciannove.",
+"type": "word",
+"start": 19.56,
+"end": 20.88
+},
+{
+"text": "Poi",
+"type": "word",
+"start": 20.95,
+"end": 21.04
+},
+{
+"text": "sono",
+"type": "word",
+"start": 21.12,
+"end": 21.28
+},
+{
+"text": "scesi,",
+"type": "word",
+"start": 21.36,
+"end": 22.0
+},
+{
+"text": "però",
+"type": "word",
+"start": 22.08,
+"end": 22.24
+},
+{
+"text": "nel",
+"type": "word",
+"start": 22.4,
+"end": 22.56
+},
+{
+"text": "duemilaventicinque",
+"type": "word",
+"start": 22.6,
+"end": 23.44
+},
+{
+"text": "restano",
+"type": "word",
+"start": 23.68,
+"end": 24.16
+},
+{
+"text": "più",
+"type": "word",
+"start": 24.2,
+"end": 24.32
+},
+{
+"text": "di",
+"type": "word",
+"start": 24.36,
+"end": 24.4
+},
+{
+"text": "metà",
+"type": "word",
+"start": 24.48,
+"end": 24.72
+},
+{
+"text": "sopra",
+"type": "word",
+"start": 24.8,
+"end": 25.04
+},
+{
+"text": "il",
+"type": "word",
+"start": 25.12,
+"end": 25.2
+},
+{
+"text": "duemiladiciannove.",
+"type": "word",
+"start": 25.24,
+"end": 26.56
+},
+{
+"text": "Il",
+"type": "word",
+"start": 26.64,
+"end": 26.72
+},
+{
+"text": "cibo,",
+"type": "word",
+"start": 26.8,
+"end": 27.08
+},
+{
+"text": "invece,",
+"type": "word",
+"start": 27.12,
+"end": 27.68
+},
+{
+"text": "dal",
+"type": "word",
+"start": 27.76,
+"end": 27.84
+},
+{
+"text": "duemilaventidue",
+"type": "word",
+"start": 27.88,
+"end": 28.64
+},
+{
+"text": "non",
+"type": "word",
+"start": 28.88,
+"end": 28.96
+},
+{
+"text": "è",
+"type": "word",
+"start": 29.04,
+"end": 29.2
+},
+{
+"text": "mai",
+"type": "word",
+"start": 29.28,
+"end": 29.36
+},
+{
+"text": "sceso.",
+"type": "word",
+"start": 29.44,
+"end": 30.16
+},
+{
+"text": "Un",
+"type": "word",
+"start": 30.24,
+"end": 30.32
+},
+{
+"text": "anno",
+"type": "word",
+"start": 30.4,
+"end": 30.64
+},
+{
+"text": "dopo",
+"type": "word",
+"start": 30.72,
+"end": 30.88
+},
+{
+"text": "l'altro,",
+"type": "word",
+"start": 30.92,
+"end": 31.52
+},
+{
+"text": "sedici",
+"type": "word",
+"start": 31.6,
+"end": 31.92
+},
+{
+"text": "per",
+"type": "word",
+"start": 32.0,
+"end": 32.16
+},
+{
+"text": "cento",
+"type": "word",
+"start": 32.24,
+"end": 32.44
+},
+{
+"text": "in",
+"type": "word",
+"start": 32.48,
+"end": 32.64
+},
+{
+"text": "più.",
+"type": "word",
+"start": 32.68,
+"end": 33.2
+},
+{
+"text": "Quindi",
+"type": "word",
+"start": 33.28,
+"end": 33.6
+},
+{
+"text": "anche",
+"type": "word",
+"start": 33.76,
+"end": 34.0
+},
+{
+"text": "un'inflazione",
+"type": "word",
+"start": 34.08,
+"end": 34.64
+},
+{
+"text": "al",
+"type": "word",
+"start": 34.72,
+"end": 34.8
+},
+{
+"text": "due",
+"type": "word",
+"start": 34.88,
+"end": 34.96
+},
+{
+"text": "per",
+"type": "word",
+"start": 35.04,
+"end": 35.2
+},
+{
+"text": "cento,",
+"type": "word",
+"start": 35.36,
+"end": 35.84
+},
+{
+"text": "l'obiettivo",
+"type": "word",
+"start": 35.88,
+"end": 36.4
+},
+{
+"text": "della",
+"type": "word",
+"start": 36.453,
+"end": 36.56
+},
+{
+"text": "Banca",
+"type": "word",
+"start": 36.64,
+"end": 36.8
+},
+{
+"text": "centrale",
+"type": "word",
+"start": 36.88,
+"end": 37.28
+},
+{
+"text": "europea,",
+"type": "word",
+"start": 37.32,
+"end": 38.0
+},
+{
+"text": "in",
+"type": "word",
+"start": 38.08,
+"end": 38.24
+},
+{
+"text": "vent'anni",
+"type": "word",
+"start": 38.36,
+"end": 38.96
+},
+{
+"text": "alza",
+"type": "word",
+"start": 39.04,
+"end": 39.2
+},
+{
+"text": "i",
+"type": "word",
+"start": 39.28,
+"end": 39.36
+},
+{
+"text": "prezzi",
+"type": "word",
+"start": 39.44,
+"end": 39.68
+},
+{
+"text": "di",
+"type": "word",
+"start": 39.76,
+"end": 39.84
+},
+{
+"text": "quasi",
+"type": "word",
+"start": 39.88,
+"end": 40.16
+},
+{
+"text": "metà.",
+"type": "word",
+"start": 40.28,
+"end": 40.88
+},
+{
+"text": "In",
+"type": "word",
+"start": 40.96,
+"end": 41.04
+},
+{
+"text": "Italia,",
+"type": "word",
+"start": 41.16,
+"end": 41.68
+},
+{
+"text": "dal",
+"type": "word",
+"start": 41.72,
+"end": 41.76
+},
+{
+"text": "duemila",
+"type": "word",
+"start": 41.84,
+"end": 42.24
+},
+{
+"text": "al",
+"type": "word",
+"start": 42.32,
+"end": 42.4
+},
+{
+"text": "duemilaventicinque,",
+"type": "word",
+"start": 42.44,
+"end": 43.52
+},
+{
+"text": "i",
+"type": "word",
+"start": 43.6,
+"end": 43.64
+},
+{
+"text": "prezzi",
+"type": "word",
+"start": 43.68,
+"end": 44.08
+},
+{
+"text": "sono",
+"type": "word",
+"start": 44.24,
+"end": 44.4
+},
+{
+"text": "saliti",
+"type": "word",
+"start": 44.48,
+"end": 44.8
+},
+{
+"text": "di",
+"type": "word",
+"start": 44.88,
+"end": 44.96
+},
+{
+"text": "due",
+"type": "word",
+"start": 45.04,
+"end": 45.2
+},
+{
+"text": "terzi.",
+"type": "word",
+"start": 45.28,
+"end": 46.08
+},
+{
+"text": "Cento",
+"type": "word",
+"start": 46.16,
+"end": 46.4
+},
+{
+"text": "euro",
+"type": "word",
+"start": 46.56,
+"end": 46.72
+},
+{
+"text": "di",
+"type": "word",
+"start": 46.8,
+"end": 46.88
+},
+{
+"text": "oggi",
+"type": "word",
+"start": 46.96,
+"end": 47.36
+},
+{
+"text": "comprano",
+"type": "word",
+"start": 47.44,
+"end": 47.84
+},
+{
+"text": "quanto",
+"type": "word",
+"start": 47.92,
+"end": 48.24
+},
+{
+"text": "sessanta",
+"type": "word",
+"start": 48.32,
+"end": 48.88
+},
+{
+"text": "euro",
+"type": "word",
+"start": 48.96,
+"end": 49.2
+},
+{
+"text": "del",
+"type": "word",
+"start": 49.28,
+"end": 49.36
+},
+{
+"text": "duemila.",
+"type": "word",
+"start": 49.44,
+"end": 50.16
+}
+]
+}

@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover lotto 7 (prova: chiusura sul dato più forte; breve, medio, lungo). 1080×1440: fondo #0F2929 pieno, figura in alto (y 300–980), titolo sotto (linea di base y 1146), margini 10%, Manrope 800 crema, niente numeri.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = {
+  1: ['Quanto pesa la salute', 'sul bilancio?'],
+  2: ['Dove tengono la ricchezza', 'gli italiani?'],
+  3: ['Quanto valgono oggi', 'i soldi di ieri?'],
+};
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const X = 108, TOP = 300, BOT = 980, W = 864;
+const box = (x, y, s, w, c) => { seg(x, y, x + s, y, w, c); seg(x + s, y, x + s, y + s, w, c); seg(x + s, y + s, x, y + s, w, c); seg(x, y + s, x, y, w, c); };
+if (v === '1') {            // due file da 10: con limitazioni gravi 4 su 10 senza riserva, senza limitazioni 2 su 10
+  const c = 70, g = 16, x0 = X + (W - (10 * c + 9 * g)) / 2;
+  [[4, TOP + 170], [2, TOP + 170 + c + 120]].forEach(([n, y]) => { for (let i = 0; i < 10; i++) rect(x0 + i * (c + g), y, c, c, i < n ? P.manca : P.protagonista); });
+  seg(X, BOT - 60, X + W, BOT - 60, 3, P.crema);
+} else if (v === '2') {     // famiglia a metà classifica: casa 156.000 € (perno) e conto 26.900 € (protagonista), area = importo
+  const L = 640, l = L * Math.sqrt(26920 / 155850);
+  rect(X, BOT - L, L, L, P.perno); rect(X + L + 40, BOT - l, l, l, P.protagonista);
+} else {                    // 100 € del 2000: oggi ne comprano quanto 60 (area); il resto è quanto manca
+  const L = 640, l = L * Math.sqrt(74.2 / 124.3), x = X + (W - L) / 2;
+  rect(x, BOT - L, L, L, P.manca); rect(x, BOT - l, l, l, P.protagonista);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>

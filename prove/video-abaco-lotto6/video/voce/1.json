@@ -1,0 +1,256 @@
+{
+"words": [
+{
+"text": "Undici",
+"type": "word",
+"start": 0.08,
+"end": 0.48
+},
+{
+"text": "euro",
+"type": "word",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "su",
+"type": "word",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "cento",
+"type": "word",
+"start": 1.32,
+"end": 1.52
+},
+{
+"text": "di",
+"type": "word",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "reddito.",
+"type": "word",
+"start": 1.8,
+"end": 2.56
+},
+{
+"text": "È",
+"type": "word",
+"start": 2.64,
+"end": 2.72
+},
+{
+"text": "quanto",
+"type": "word",
+"start": 2.76,
+"end": 2.96
+},
+{
+"text": "le",
+"type": "word",
+"start": 3.04,
+"end": 3.12
+},
+{
+"text": "famiglie",
+"type": "word",
+"start": 3.173,
+"end": 3.44
+},
+{
+"text": "italiane",
+"type": "word",
+"start": 3.6,
+"end": 4.0
+},
+{
+"text": "hanno",
+"type": "word",
+"start": 4.08,
+"end": 4.24
+},
+{
+"text": "messo",
+"type": "word",
+"start": 4.32,
+"end": 4.48
+},
+{
+"text": "da",
+"type": "word",
+"start": 4.56,
+"end": 4.64
+},
+{
+"text": "parte",
+"type": "word",
+"start": 4.76,
+"end": 4.92
+},
+{
+"text": "nel",
+"type": "word",
+"start": 4.96,
+"end": 5.12
+},
+{
+"text": "duemilaventicinque.",
+"type": "word",
+"start": 5.16,
+"end": 6.56
+},
+{
+"text": "Nel",
+"type": "word",
+"start": 6.64,
+"end": 6.8
+},
+{
+"text": "millenovecentonovantacinque",
+"type": "word",
+"start": 6.88,
+"end": 8.32
+},
+{
+"text": "erano",
+"type": "word",
+"start": 8.4,
+"end": 8.72
+},
+{
+"text": "ventidue.",
+"type": "word",
+"start": 8.84,
+"end": 9.6
+},
+{
+"text": "In",
+"type": "word",
+"start": 9.68,
+"end": 9.84
+},
+{
+"text": "trent'anni,",
+"type": "word",
+"start": 9.92,
+"end": 10.64
+},
+{
+"text": "la",
+"type": "word",
+"start": 10.72,
+"end": 10.8
+},
+{
+"text": "metà.",
+"type": "word",
+"start": 10.92,
+"end": 11.52
+},
+{
+"text": "Ma",
+"type": "word",
+"start": 11.6,
+"end": 11.68
+},
+{
+"text": "in",
+"type": "word",
+"start": 11.72,
+"end": 11.76
+},
+{
+"text": "Germania",
+"type": "word",
+"start": 11.84,
+"end": 12.32
+},
+{
+"text": "sono",
+"type": "word",
+"start": 12.44,
+"end": 12.56
+},
+{
+"text": "diciannove,",
+"type": "word",
+"start": 12.613,
+"end": 13.44
+},
+{
+"text": "in",
+"type": "word",
+"start": 13.52,
+"end": 13.6
+},
+{
+"text": "Francia",
+"type": "word",
+"start": 13.68,
+"end": 14.16
+},
+{
+"text": "diciotto.",
+"type": "word",
+"start": 14.24,
+"end": 15.2
+},
+{
+"text": "Da",
+"type": "word",
+"start": 15.36,
+"end": 15.44
+},
+{
+"text": "ventidue",
+"type": "word",
+"start": 15.52,
+"end": 16.08
+},
+{
+"text": "a",
+"type": "word",
+"start": 16.32,
+"end": 16.4
+},
+{
+"text": "undici.",
+"type": "word",
+"start": 16.52,
+"end": 17.28
+},
+{
+"text": "Il",
+"type": "word",
+"start": 17.36,
+"end": 17.44
+},
+{
+"text": "margine",
+"type": "word",
+"start": 17.52,
+"end": 17.92
+},
+{
+"text": "si",
+"type": "word",
+"start": 18.0,
+"end": 18.08
+},
+{
+"text": "è",
+"type": "word",
+"start": 18.12,
+"end": 18.16
+},
+{
+"text": "dimezzato.",
+"type": "word",
+"start": 18.24,
+"end": 19.12
+}
+]
+}
