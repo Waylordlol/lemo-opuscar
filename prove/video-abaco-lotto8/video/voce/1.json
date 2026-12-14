@@ -1,0 +1,238 @@
+{
+"words": [
+{
+"text": "Diecimila",
+"type": "word",
+"start": 0.16,
+"end": 0.64
+},
+{
+"text": "euro",
+"type": "word",
+"start": 0.72,
+"end": 1.04
+},
+{
+"text": "sul",
+"type": "word",
+"start": 1.08,
+"end": 1.28
+},
+{
+"text": "conto",
+"type": "word",
+"start": 1.4,
+"end": 1.52
+},
+{
+"text": "di",
+"type": "word",
+"start": 1.6,
+"end": 1.653
+},
+{
+"text": "una",
+"type": "word",
+"start": 1.707,
+"end": 1.76
+},
+{
+"text": "famiglia,",
+"type": "word",
+"start": 1.84,
+"end": 2.44
+},
+{
+"text": "in",
+"type": "word",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "un",
+"type": "word",
+"start": 2.68,
+"end": 2.72
+},
+{
+"text": "anno,",
+"type": "word",
+"start": 2.88,
+"end": 3.4
+},
+{
+"text": "rendono",
+"type": "word",
+"start": 3.44,
+"end": 3.84
+},
+{
+"text": "ventisei",
+"type": "word",
+"start": 3.92,
+"end": 4.48
+},
+{
+"text": "euro.",
+"type": "word",
+"start": 4.56,
+"end": 5.04
+},
+{
+"text": "Ma",
+"type": "word",
+"start": 5.424,
+"end": 5.44
+},
+{
+"text": "gli",
+"type": "word",
+"start": 5.52,
+"end": 5.6
+},
+{
+"text": "stessi",
+"type": "word",
+"start": 5.68,
+"end": 6.0
+},
+{
+"text": "diecimila",
+"type": "word",
+"start": 6.08,
+"end": 6.56
+},
+{
+"text": "euro,",
+"type": "word",
+"start": 6.64,
+"end": 7.12
+},
+{
+"text": "presi",
+"type": "word",
+"start": 7.2,
+"end": 7.32
+},
+{
+"text": "in",
+"type": "word",
+"start": 7.36,
+"end": 7.44
+},
+{
+"text": "prestito",
+"type": "word",
+"start": 7.52,
+"end": 7.92
+},
+{
+"text": "per",
+"type": "word",
+"start": 7.96,
+"end": 8.0
+},
+{
+"text": "un",
+"type": "word",
+"start": 8.08,
+"end": 8.12
+},
+{
+"text": "acquisto,",
+"type": "word",
+"start": 8.16,
+"end": 8.96
+},
+{
+"text": "costano",
+"type": "word",
+"start": 9.04,
+"end": 9.36
+},
+{
+"text": "quasi",
+"type": "word",
+"start": 9.4,
+"end": 9.68
+},
+{
+"text": "l'undici",
+"type": "word",
+"start": 9.76,
+"end": 10.08
+},
+{
+"text": "per",
+"type": "word",
+"start": 10.16,
+"end": 10.4
+},
+{
+"text": "cento.",
+"type": "word",
+"start": 10.56,
+"end": 11.206
+},
+{
+"text": "Quindi,",
+"type": "word",
+"start": 11.28,
+"end": 11.973
+},
+{
+"text": "in",
+"type": "word",
+"start": 12.027,
+"end": 12.08
+},
+{
+"text": "un",
+"type": "word",
+"start": 12.12,
+"end": 12.16
+},
+{
+"text": "anno,",
+"type": "word",
+"start": 12.32,
+"end": 12.853
+},
+{
+"text": "più",
+"type": "word",
+"start": 12.907,
+"end": 13.0
+},
+{
+"text": "di",
+"type": "word",
+"start": 13.04,
+"end": 13.2
+},
+{
+"text": "mille",
+"type": "word",
+"start": 13.28,
+"end": 13.52
+},
+{
+"text": "euro",
+"type": "word",
+"start": 13.6,
+"end": 13.84
+},
+{
+"text": "di",
+"type": "word",
+"start": 13.88,
+"end": 13.92
+},
+{
+"text": "interessi.",
+"type": "word",
+"start": 14.08,
+"end": 14.8
+}
+]
+}

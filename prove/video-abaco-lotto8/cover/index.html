@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover lotto 8 (tre brevi, regole «Filo e finale»). 1080×1440: fondo #0F2929 pieno, figura in alto (y 300–980), titolo sotto (linea di base y 1146), margini 10%, Manrope 800 crema, niente numeri.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = {
+  1: ['Quanto pesa un prestito', 'accanto al conto?'],
+  2: ['Quanto è sicuro', 'un titolo sicuro?'],
+  3: ['Il reddito terrà', 'il passo dei prezzi?'],
+};
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const X = 108, TOP = 300, BOT = 980, W = 864;
+const box = (x, y, s, w, c) => { seg(x, y, x + s, y, w, c); seg(x + s, y, x + s, y + s, w, c); seg(x + s, y + s, x, y + s, w, c); seg(x, y + s, x, y, w, c); };
+if (v === '1') {            // 10.000 € per un anno: il conto rende 26 € (protagonista), il prestito costa 1.084 € (manca); area = importo
+  const L = 640, l = L * Math.sqrt(26 / 1084);
+  rect(X, BOT - L, L, L, P.manca); rect(X + L + 40, BOT - l, l, l, P.protagonista);
+} else if (v === '2') {     // prezzo del titolo: 100 prima, 80 dopo un anno; la parte persa è quanto manca
+  const H = 640, bw = 300, xa = X + 60, xb = xa + bw + 120;
+  rect(xa, BOT - H, bw, H, P.campo); rect(xb, BOT - H * 0.8, bw, H * 0.8, P.protagonista); rect(xb, BOT - H, bw, H * 0.2, P.manca);
+} else {                    // tra un anno: reddito atteso fermo (linea), prezzi attesi +4,9% (barra)
+  seg(X, BOT - 360, X, BOT - 220, 5, P.crema); rect(X, BOT - 360, 3, 140, P.crema);
+  rect(X, BOT - 160, W * 0.82, 140, P.manca); seg(X, BOT, X + W, BOT, 3, P.crema);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
