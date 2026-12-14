@@ -20,7 +20,23 @@ await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manro
 begin(); rect(0, 0, 1080, 1440, P.fondo);
 const X = 108, TOP = 300, BOT = 980, W = 864;
 const box = (x, y, s, w, c) => { seg(x, y, x + s, y, w, c); seg(x + s, y, x + s, y + s, w, c); seg(x + s, y + s, x, y + s, w, c); seg(x, y + s, x, y, w, c); };
-if (v === '1') {            // 10.000 € per un anno: il conto rende 26 € (protagonista), il prestito costa 1.084 € (manca); area = importo
+const f = new URLSearchParams(location.search).get('f') === '1';   // f=1: cover dalla figura finale del video (la figura si risolve)
+if (f && v === '1') {       // bilancia: interessi (manca) e conto (protagonista) in scala, la trave pende verso gli interessi
+  const cx = 540, cy = 880, hl = 400, Lb = 360, lb = Lb * Math.sqrt(26 / 1084);
+  poly([[cx - 60, cy + 110], [cx + 60, cy + 110], [cx, cy + 6]], P.perno);
+  add(`<g transform="rotate(-7 ${cx} ${cy})">`);
+  rect(cx - hl, cy, 2 * hl, 6, P.crema); rect(cx - hl + 20, cy - Lb, Lb, Lb, P.manca); rect(cx + hl - 20 - lb, cy - lb, lb, lb, P.protagonista);
+  add('</g>');
+} else if (f && v === '2') { // una barra del prezzo con il quinto perso, e il prezzo che oscilla sopra
+  const H = 480, bw = 300, xb = (1080 - bw) / 2, n = 16, ym = BOT - H - 110;
+  rect(xb, BOT - H * 0.8, bw, H * 0.8, P.protagonista); rect(xb, BOT - H, bw, H * 0.2, P.manca); seg(xb, BOT - H * 0.8, xb + bw, BOT - H * 0.8, 5, P.fondo);
+  const amp = [0, -40, 22, -18, 46, -10, 30, -34, 12, -26, 38, -6, 20, -30, 8, -14, 0];
+  for (let i = 0; i < n; i++) seg(X + W * i / n, ym + amp[i], X + W * (i + 1) / n, ym + amp[i + 1], 5, P.crema);
+} else if (f && v === '3') { // stessi euro (contorno crema), comprano meno (verde) e la striscia dei prezzi (rosa, 4,9% del lato)
+  const S = 600, qx = (1080 - S) / 2, qy = BOT - S, st = S * 0.049;
+  rect(qx, qy, S - st, S, P.protagonista); rect(qx + S - st, qy, st, S, P.manca);
+  box(qx, qy, S, 3, P.crema);
+} else if (v === '1') {            // 10.000 € per un anno: il conto rende 26 € (protagonista), il prestito costa 1.084 € (manca); area = importo
   const L = 640, l = L * Math.sqrt(26 / 1084);
   rect(X, BOT - L, L, L, P.manca); rect(X + L + 40, BOT - l, l, l, P.protagonista);
 } else if (v === '2') {     // prezzo del titolo: 100 prima, 80 dopo un anno; la parte persa è quanto manca
