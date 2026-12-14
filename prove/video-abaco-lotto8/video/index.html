@@ -11,5 +11,7 @@ import { avvia } from '/prove/video-abaco-breve/lib/abaco.js';
 const v = String(new URLSearchParams(location.search).get('v') || '1').padStart(1, '0');
 const { scena, DUR } = await import(`./s${v}.js`);
 const words = (await (await fetch(`./voce/${v}.json`)).json()).words;
-await avvia({ dur: DUR, words, scena });
+// v1 e v3 rifatti dopo il controllo di verità (14/12): la scena resta sui tempi della voce v2, riallineata parola per parola
+let vecchie; if (v === '1' || v === '3') vecchie = (await (await fetch(`./voce/${v}_vecchie.json`)).json()).words;
+await avvia({ dur: DUR, words, vecchie, scena });
 </script></body></html>

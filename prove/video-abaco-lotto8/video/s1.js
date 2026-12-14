@@ -2,7 +2,8 @@
 // Schede D-I4.4-002 (BCE MIR, conti a vista famiglie 0,26%), D-R8.1-001 (BCE MIR, TAEG credito al consumo 10,84%, ott. 2026),
 // D-R8.1-002 [C] (10.000 € per un anno: 26 € contro 1.084 €).
 // Scala dichiarata (solo questo video): 1.084 € = quadrato di 560 px; area proporzionale all'importo (26 € = 86 px).
-// Chiusura («Chi ha insieme un conto e un prestito…»): la figura si risolve in una bilancia, il quadrato degli interessi
+// Voce v3 dopo il controllo di verità (14/12): «se per un anno non si restituisce nulla», chiusura «Con questi tassi medi, avere soldi sul conto e un prestito da ripagare costa.»
+// Chiusura: la figura si risolve in una bilancia, il quadrato degli interessi
 // da una parte e quello del conto dall'altra (stessa scala ridotta a 0,64), la trave pende piano verso gli interessi.
 import { P, add, rect, seg, poly, scritta, rev, mov, ph, lerp } from '/prove/video-abaco-breve/lib/abaco.js';
 import { X, W, titolo, etichetta, numero, k, quad, dur } from './lib8.js';
@@ -33,7 +34,7 @@ export function scena(t) {
   const fs = 0.1084 * W, ks = k(t, 11.9, 15.24, 0.5);
   if (ks > 0) rect(X + W - fs, yb, fs, hb * ks, P.manca);
   // —— rivela: in un anno più di mille euro di interessi ——
-  etichetta(t, 13.36, 'IN UN ANNO, DI INTERESSI', R0);
+  etichetta(t, 13.36, 'INTERESSI, UN ANNO SENZA RESTITUIRE NULLA', R0);
   numero(t, 15.24, 'più di 1.000 €', R0);
   scritta(t, 15.4, X, YB + 44, 22, 600, 'IL PRESTITO COSTA', { out: R0, di: 0.3 });
   // —— chiusura: la figura si risolve (bilancia) ——
@@ -52,6 +53,6 @@ export function scena(t) {
   if (kq > 0) rect(bx, by + Lb * (1 - kq), Lb, Lb * kq, P.manca);
   if (kc > 0) quad(sx, sy, lb, kc, P.protagonista);
   add('</g>');
-  scritta(t, 19.6, cx - hl + 20, cy + 190, 22, 600, 'PAGA MOLTO', { di: 0.3 });
-  scritta(t, 21.0, cx + hl - 190, cy + 190, 22, 600, 'INCASSA POCO', { di: 0.3 });
+  scritta(t, 19.6, cx - hl + 20, cy + 190, 22, 600, 'COSTA DI PIÙ', { di: 0.3 });
+  scritta(t, 21.0, cx + hl - 190, cy + 190, 22, 600, 'RENDE MENO', { di: 0.3 });
 }

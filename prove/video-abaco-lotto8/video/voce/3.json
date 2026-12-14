@@ -9,43 +9,43 @@
 {
 "text": "Italia,",
 "type": "word",
-"start": 0.28,
+"start": 0.24,
 "end": 0.84
 },
 {
 "text": "a",
 "type": "word",
 "start": 0.96,
-"end": 1.04
+"end": 1.0
 },
 {
 "text": "ottobre,",
 "type": "word",
-"start": 1.2,
-"end": 1.72
+"start": 1.04,
+"end": 1.76
 },
 {
 "text": "una",
 "type": "word",
 "start": 1.84,
-"end": 2.0
+"end": 1.92
 },
 {
 "text": "famiglia",
 "type": "word",
-"start": 2.04,
-"end": 2.4
+"start": 2.0,
+"end": 2.32
 },
 {
 "text": "su",
 "type": "word",
-"start": 2.48,
+"start": 2.4,
 "end": 2.56
 },
 {
 "text": "tre",
 "type": "word",
-"start": 2.64,
+"start": 2.68,
 "end": 2.8
 },
 {
@@ -93,139 +93,139 @@
 {
 "text": "un",
 "type": "word",
-"start": 4.8,
-"end": 4.88
+"start": 4.76,
+"end": 4.8
 },
 {
 "text": "anno.",
 "type": "word",
 "start": 4.96,
-"end": 5.24
+"end": 5.4
 },
 {
 "text": "Ma",
 "type": "word",
-"start": 5.84,
-"end": 6.0
-},
-{
-"text": "per",
-"type": "word",
-"start": 6.08,
-"end": 6.16
+"start": 5.76,
+"end": 5.84
 },
 {
 "text": "metà",
 "type": "word",
-"start": 6.28,
-"end": 6.44
+"start": 5.92,
+"end": 6.16
 },
 {
 "text": "delle",
 "type": "word",
-"start": 6.48,
-"end": 6.64
+"start": 6.2,
+"end": 6.4
 },
 {
 "text": "famiglie",
 "type": "word",
-"start": 6.72,
-"end": 7.2
-},
-{
-"text": "l'aumento",
-"type": "word",
-"start": 7.28,
-"end": 7.68
-},
-{
-"text": "atteso",
-"type": "word",
-"start": 7.8,
-"end": 8.08
-},
-{
-"text": "era",
-"type": "word",
-"start": 8.2,
-"end": 8.32
-},
-{
-"text": "zero.",
-"type": "word",
-"start": 8.4,
-"end": 8.92
-},
-{
-"text": "E",
-"type": "word",
-"start": 9.2,
-"end": 9.28
+"start": 6.44,
+"end": 6.96
 },
 {
 "text": "non",
 "type": "word",
-"start": 9.36,
-"end": 9.44
-},
-{
-"text": "è",
-"type": "word",
-"start": 9.52,
-"end": 9.6
-},
-{
-"text": "tutto.",
-"type": "word",
-"start": 9.68,
-"end": 10.24
-},
-{
-"text": "Metà",
-"type": "word",
-"start": 10.56,
-"end": 11.04
+"start": 7.04,
+"end": 7.12
 },
 {
 "text": "si",
 "type": "word",
-"start": 11.08,
-"end": 11.12
+"start": 7.2,
+"end": 7.24
 },
 {
 "text": "aspettava",
 "type": "word",
-"start": 11.2,
-"end": 11.68
+"start": 7.28,
+"end": 7.76
+},
+{
+"text": "nessun",
+"type": "word",
+"start": 7.88,
+"end": 8.08
+},
+{
+"text": "aumento.",
+"type": "word",
+"start": 8.12,
+"end": 8.88
+},
+{
+"text": "E",
+"type": "word",
+"start": 9.12,
+"end": 9.2
+},
+{
+"text": "non",
+"type": "word",
+"start": 9.28,
+"end": 9.36
+},
+{
+"text": "è",
+"type": "word",
+"start": 9.44,
+"end": 9.52
+},
+{
+"text": "tutto.",
+"type": "word",
+"start": 9.6,
+"end": 10.2
+},
+{
+"text": "Metà",
+"type": "word",
+"start": 10.48,
+"end": 10.88
+},
+{
+"text": "si",
+"type": "word",
+"start": 10.96,
+"end": 11.04
+},
+{
+"text": "aspettava",
+"type": "word",
+"start": 11.12,
+"end": 11.6
 },
 {
 "text": "prezzi",
 "type": "word",
-"start": 11.8,
-"end": 12.08
+"start": 11.72,
+"end": 12.0
 },
 {
 "text": "più",
 "type": "word",
-"start": 12.12,
-"end": 12.24
+"start": 12.08,
+"end": 12.2
 },
 {
 "text": "alti",
 "type": "word",
-"start": 12.32,
-"end": 12.52
+"start": 12.24,
+"end": 12.48
 },
 {
 "text": "di",
 "type": "word",
 "start": 12.56,
-"end": 12.72
+"end": 12.64
 },
 {
 "text": "quasi",
 "type": "word",
-"start": 12.76,
+"start": 12.68,
 "end": 12.96
 },
 {
@@ -262,97 +262,97 @@
 "text": "più.",
 "type": "word",
 "start": 14.56,
-"end": 15.13
+"end": 14.92
 },
 {
 "text": "Quando",
 "type": "word",
-"start": 15.2,
+"start": 15.189,
 "end": 15.36
 },
 {
 "text": "i",
 "type": "word",
-"start": 15.44,
-"end": 15.52
+"start": 15.4,
+"end": 15.44
 },
 {
 "text": "prezzi",
 "type": "word",
-"start": 15.6,
+"start": 15.52,
 "end": 15.84
 },
 {
-"text": "corrono",
+"text": "salgono",
 "type": "word",
 "start": 15.92,
-"end": 16.32
+"end": 16.24
 },
 {
 "text": "più",
 "type": "word",
-"start": 16.36,
-"end": 16.44
+"start": 16.28,
+"end": 16.4
 },
 {
 "text": "del",
 "type": "word",
 "start": 16.48,
-"end": 16.64
+"end": 16.56
 },
 {
 "text": "reddito,",
 "type": "word",
-"start": 16.76,
-"end": 17.307
+"start": 16.72,
+"end": 17.36
+},
+{
+"text": "con",
+"type": "word",
+"start": 17.44,
+"end": 17.52
+},
+{
+"text": "quello",
+"type": "word",
+"start": 17.6,
+"end": 17.76
+},
+{
+"text": "che",
+"type": "word",
+"start": 17.84,
+"end": 17.92
 },
 {
 "text": "si",
 "type": "word",
-"start": 17.333,
-"end": 17.36
+"start": 17.96,
+"end": 18.0
 },
 {
-"text": "diventa",
+"text": "guadagna",
 "type": "word",
-"start": 17.44,
-"end": 17.84
+"start": 18.04,
+"end": 18.64
 },
 {
-"text": "più",
+"text": "si",
 "type": "word",
-"start": 17.92,
-"end": 18.027
+"start": 18.72,
+"end": 18.8
 },
 {
-"text": "poveri",
+"text": "compra",
 "type": "word",
-"start": 18.053,
-"end": 18.48
+"start": 18.88,
+"end": 19.04
 },
 {
-"text": "senza",
+"text": "meno.",
 "type": "word",
-"start": 18.56,
-"end": 18.88
-},
-{
-"text": "perdere",
-"type": "word",
-"start": 18.96,
-"end": 19.28
-},
-{
-"text": "un",
-"type": "word",
-"start": 19.32,
-"end": 19.36
-},
-{
-"text": "euro.",
-"type": "word",
-"start": 19.44,
-"end": 20.0
+"start": 19.12,
+"end": 19.6
 }
 ]
 }
