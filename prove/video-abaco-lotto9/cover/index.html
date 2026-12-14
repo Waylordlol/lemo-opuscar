@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover lotto 9 (dalla figura conclusiva del video, regola del 14/12/2026). 1080×1440: fondo #0F2929 pieno, figura in alto (y 300–980), titolo sotto (linea di base y 1146), margini 10%, Manrope 800 crema, niente numeri.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = {
+  1: ['Quanto costa', 'davvero muoversi?'],
+  2: ['Da chi prendiamo', 'i consigli sui soldi?'],
+  3: ['Cosa pesa di più quando', 'si perde il lavoro?'],
+};
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const X = 108, TOP = 300, BOT = 980, W = 864;
+const box = (x, y, w, h, s, c) => { seg(x, y, x + w, y, s, c); seg(x + w, y, x + w, y + h, s, c); seg(x + w, y + h, x, y + h, s, c); seg(x, y + h, x, y, s, c); };
+if (v === '1') {            // la spesa del mese in 8 colonne uguali; la prima, piena, è il muoversi; una linea sale da lei
+  const S = 600, x0 = (1080 - S) / 2, y0 = BOT - S;
+  rect(x0, y0, S, S, P.griglia); rect(x0, y0, S / 8, S, P.protagonista);
+  for (let i = 1; i < 8; i++) seg(x0 + i * S / 8, y0, x0 + i * S / 8, BOT, 2, P.crema);
+  box(x0, y0, S, S, 3, P.crema); seg(x0 + S / 16, y0 - 4, x0 + S / 16, y0 - 110, 5, P.crema);
+} else if (v === '2') {     // l'anello della rete (con i tre dei social) e il nucleo pieno di chi si conosce
+  const cx = 540, cy = 640, R = 330, A = [-2.2, -0.35, 1.75];
+  add(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${P.crema}" stroke-width="3"/>`);
+  disc(cx, cy, 23 * Math.sqrt(33), P.protagonista);
+  A.forEach(a => disc(cx + R * Math.cos(a), cy + R * Math.sin(a), 21, P.perno));
+} else {                    // linea del tempo: il punto in cui si perde il lavoro, il segno dell'anno, la barra lunga oltre l'anno
+  const y = 700, mk = 540;
+  seg(X, y + 130, X + W, y + 130, 5, P.crema); seg(mk, y - 40, mk, y + 280, 3, P.crema);
+  disc(X + 40, y, 34, P.perno); rect(mk, y - 30, X + W - mk, 60, P.manca);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
