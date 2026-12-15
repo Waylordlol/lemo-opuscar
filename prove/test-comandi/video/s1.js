@@ -8,7 +8,7 @@
 // la figura si risolve: risparmi accanto alla pensione, un contorno solo. Tutto respira piano: mai fotogrammi fermi.
 import { P, rect, poly, scritta, rev, mov, ph, lerp, linea, lato } from '/prove/video-abaco-breve/lib/abaco.js';
 import { X, titolo, etichetta, numero, k, dur, apri, chiudi, voce, traccia, bordo } from './lib9.js';
-export const DUR = dur(27.2, 1.2);
+export const DUR = dur(26.48, 1.2);
 const S0 = lato(333840), S2 = lato(269435), s1 = lato(1200);   // 556 · 499 · 33
 const B = 1270;                                               // base delle forme
 const AN = 21.4, CW = S0 / AN;                                // colonna di un anno
@@ -29,18 +29,18 @@ export function scena(t) {
   etichetta(t, 13.947, 'IN EURO DI OGGI', 15.36);
   numero(t, 14.48, 'oltre 330.000 €', 15.36);
   // —— scenario ——
-  etichetta(t, 15.36, 'MA CON UN RENDIMENTO IPOTETICO', 19.44);
-  numero(t, 17.08, "2% l'anno", 19.44);
-  etichetta(t, 19.44, 'NE BASTEREBBERO', 22.32);
-  numero(t, 20.56, 'quasi 270.000 €', 22.32);
+  etichetta(t, 15.36, 'MA CON UN RENDIMENTO IPOTETICO', 18.4);
+  numero(t, 17.08, "2% l'anno", 18.4);
+  etichetta(t, 18.4, 'NE BASTEREBBERO', 21.36);
+  numero(t, 19.52, 'quasi 270.000 €', 21.36);
   // —— conclusione ——
-  etichetta(t, 22.32, 'CHI CONTA SOLO I RISPARMI', 25.0);
-  etichetta(t, 25.0, 'LASCIA FUORI UNA PARTE DELLA RICCHEZZA', 1e9);
-  numero(t, 25.0, 'risparmi + pensione', 1e9, 110);
+  etichetta(t, 21.36, 'CHI CONTA SOLO I RISPARMI', 24.28);
+  etichetta(t, 24.28, 'LASCIA FUORI UNA PARTE DELLA RICCHEZZA', 1e9);
+  numero(t, 24.28, 'risparmi + pensione', 1e9, 110);
 
-  apri(t, 504, 1010, { a: 27.2, b: DUR - 0.25, max: 0.05 });
+  apri(t, 504, 1010, { a: 26.48, b: DUR - 0.25, max: 0.05 });
   // la figura scivola a destra nella conclusione per fare posto ai risparmi
-  const dx = lerp(0, 352 - X, mov(ph(t, 22.4, 23.6)));
+  const dx = lerp(0, 352 - X, mov(ph(t, 21.43, 22.71)));
   const x0 = X + dx, y0 = B - S0;
   // —— 1 · il quadrato cresce con la voce dal quadratino di 1.200 € ——
   const ks = k(t, 0.16, 5.3, 0.4);
@@ -62,7 +62,7 @@ export function scena(t) {
   if (kt > 0) poly([[tx - 16 * kt, B + 50], [tx + 16 * kt, B + 50], [tx, B + 20]], P.perno);
   // —— 3 · le colonne: un anno = 15.600 € = una colonna; 21,4 colonne riempiono il quadrato ——
   const unisci = mov(ph(t, 14.95, 15.6));                      // gli spazi tra le colonne si chiudono
-  const scen = mov(ph(t, 19.5, 21.3));                        // 4 · mossa forte: da 556 a 499 px
+  const scen = mov(ph(t, 18.46, 20.29));                        // 4 · mossa forte: da 556 a 499 px
   if (t > 11.5) {
     if (scen > 0) rect(x0, y0, S0, S0, P.campo);              // la fascia lasciata scoperta: il rendimento ipotetico
     if (unisci < 1) {
@@ -76,17 +76,17 @@ export function scena(t) {
       const s = lerp(S0, S2, scen);
       rect(x0, B - s, s, s, P.protagonista);
     }
-    scritta(t, 20.3, x0, y0 - 22, 22, 600, 'LA FASCIA: LA COPRE IL RENDIMENTO', { out: 22.4, di: 0.3 });
+    scritta(t, 19.26, x0, y0 - 22, 22, 600, 'LA FASCIA: LA COPRE IL RENDIMENTO', { out: 21.43, di: 0.3 });
     bordo(x0, y0, S0, 3, P.crema);
   }
   // —— 5 · la figura si risolve: risparmi accanto alla pensione, un solo contorno attorno a entrambi ——
-  if (t > 22.9) {
+  if (t > 21.84) {
     const SR = 180, rx = X + 20, ry = B - SR;                 // i risparmi: forma senza cifra
-    const kr = rev(ph(t, 24.24, 24.84));
+    const kr = rev(ph(t, 23.56, 24.13));
     if (kr > 0) rect(rx + SR * (1 - kr) / 2, ry + SR * (1 - kr), SR * kr, SR * kr, P.perno);
-    scritta(t, 24.24, rx, ry - 22, 22, 600, 'RISPARMI', { di: 0.3 });
-    scritta(t, 23.04, x0, y0 - 22, 22, 600, 'PENSIONE', { di: 0.3 });
-    traccia(t, 25.0, 26.5, X, y0 - 60, 840, S0 + 76, 3, P.secondario);
+    scritta(t, 23.56, rx, ry - 22, 22, 600, 'RISPARMI', { di: 0.3 });
+    scritta(t, 21.96, x0, y0 - 22, 22, 600, 'PENSIONE', { di: 0.3 });
+    traccia(t, 24.28, 25.78, X, y0 - 60, 840, S0 + 76, 3, P.secondario);
   }
   chiudi();
 }
