@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover proposte lotto 10 (15/12/2026): figura conclusiva prevista di ogni video, titolo Manrope 800 crema, niente numeri. 1080×1440.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = +(new URLSearchParams(location.search).get('v') || '1');
+const TITOLI = {
+  1: ['Quanto spesso la borsa', 'ti lascia più povero?'],
+  2: ['Il debito è un problema', 'di chi ha poco?'],
+  3: ['Obiettivo vicino:', 'cosa conta di più?'],
+  4: ["L'oro è più tranquillo", 'della borsa?'],
+  5: ['Con i figli il margine', 'si stringe?'],
+  6: ['Tenere i soldi al sicuro', 'li fa crescere?'],
+  7: ['Dopo i sessantacinque', 'si è più poveri?'],
+  8: ['Dopo un crollo', 'basta un rialzo uguale?'],
+  9: ['Rate con la carta', 'o prestito?'],
+  10: ['Quanto costeranno', 'le cose tra dieci anni?'],
+};
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const B = 940, X0 = 108, W = 864;
+const box = (x, y, w, h, s, c) => { seg(x, y, x + w, y, s, c); seg(x + w, y, x + w, y + h, s, c); seg(x + w, y + h, x, y + h, s, c); seg(x, y + h, x, y, s, c); };
+const tri = (x, y, s, c) => poly([[x, y], [x + s, y + s / 2], [x, y + s]], c);
+if (v === 1) { // barre delle perdite reali per orizzonte, che si accorciano fino a sparire; linea del tempo
+  const q = [30.8, 18.9, 11.2, 4.4, 0.1, 0], w = 100, g = 44, H = 560;
+  q.forEach((p, i) => { const h = H * p / 30.8; rect(X0 + 20 + i * (w + g), B - h, w, h, P.manca); });
+  seg(X0, B + 3, X0 + W, B + 3, 5, P.crema); tri(X0 + W - 40, B + 24, 40, P.perno);
+} else if (v === 2) { // quadrato del debito diviso 85 / 15
+  const L = 600, x = (1080 - L) / 2;
+  rect(x, B - L, L * 0.85, L, P.protagonista); rect(x + L * 0.85, B - L, L * 0.15, L, P.campo);
+  box(x + 1.5, B - L + 1.5, L - 3, L - 3, 3, P.crema);
+} else if (v === 3) { // obiettivo: quadrato quasi tutto versato, sottile fascia di interessi
+  const L = 600, x = (1080 - L) / 2, hi = L * (1 - 18518 / 20000);
+  rect(x, B - L + hi, L, L - hi, P.protagonista); rect(x, B - L, L, hi, P.perno); box(x + 1.5, B - L + 1.5, L - 3, L - 3, 3, P.crema);
+} else if (v === 4) { // due file di 54 anni: in rosa gli anni in perdita (oro 19, borsa 11), sparsi
+  const oro = new Set([3,4,9,11,12,16,17,18,19,20,22,24,25,26,28,41,43,46,49]), bor = new Set([1,2,5,9,18,28,29,30,36,46,50]); // Damodaran 1972-2025, anni in perdita (D-I13.1-001)
+  const c = 46, cols = 9;
+  [[oro, 250], [bor, 640]].forEach(([S, y0]) => { for (let i = 0; i < 54; i++) { const x = X0 + 330 + (i % cols) * (c + 12) - 160, y = y0 + Math.floor(i / cols) * (c + 12) - 0; rect(x, y, c, c, S.has(i) ? P.manca : P.campo); } });
+  disc(X0 + 50, 250 + 160, 50, P.perno); rect(X0, 640 + 110, 100, 100, P.protagonista);
+} else if (v === 5) { // tre colonne che crescono: imprevisti 21, 37, 43
+  const v3 = [21, 37, 43], w = 170, g = 80, H = 600, x0 = (1080 - (3 * w + 2 * g)) / 2;
+  v3.forEach((p, i) => { const h = H * p / 43; rect(x0 + i * (w + g), B - h, w, h, P.manca); });
+  seg(X0, B + 3, X0 + W, B + 3, 5, P.crema);
+} else if (v === 6) { // cento dollari reali: quadrato 137 accanto al contorno di 100 (scala d'area)
+  const L1 = 420, L2 = L1 * Math.sqrt(1.369), x = (1080 - L2) / 2;
+  rect(x, B - L2, L2, L2, P.protagonista); box(x + 2, B - L1 + 2, L1 - 4, L1 - 4, 4, P.crema);
+} else if (v === 7) { // tre cerchi: tutti 19, over 65 17, donne over 65 19
+  const r = k => 125 * Math.sqrt(k / 19);
+  disc(260, B - 210, r(19), P.campo); disc(540, B - 210, r(17.2), P.protagonista); disc(820, B - 210, r(19.3), P.perno);
+} else if (v === 8) { // livelli 100 → 63 → 80 → 92 → 94 → 109, linea crema del punto di partenza
+  const L = [63.4, 79.9, 91.7, 93.7, 108.6], w = 120, g = 36, k = 5.2, x0 = (1080 - (5 * w + 4 * g)) / 2;
+  L.forEach((p, i) => rect(x0 + i * (w + g), B - p * k, w, p * k, i < 4 ? P.manca : P.protagonista));
+  seg(X0, B - 100 * k, X0 + W, B - 100 * k, 5, P.crema);
+} else if (v === 9) { // due quadrati in scala d'area: interessi prestito e carta
+  const k = 26, a = k * Math.sqrt(186), b = k * Math.sqrt(278), x = (1080 - a - b - 60) / 2;
+  rect(x, B - a, a, a, P.campo); rect(x + a + 60, B - b, b, b, P.manca);
+} else { // quadrati annidati: 10.000 (contorno) dentro 12.190, 13.439, 13.626
+  const k = 560 / Math.sqrt(13626), x = 1080 / 2;
+  [[13626, P.manca], [13439, P.perno], [12190, P.campo]].forEach(([e, c]) => { const L = k * Math.sqrt(e); rect(x - L / 2, B - L, L, L, c); });
+  const L0 = k * 100; box(x - L0 / 2 + 2, B - L0 + 2, L0 - 4, L0 - 4, 4, P.crema);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size, larg: Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
