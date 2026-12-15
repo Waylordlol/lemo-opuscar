@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover proposte lotto 10 (15/12/2026): figura conclusiva prevista di ogni video, titolo Manrope 800 crema, niente numeri. 1080×1440.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = +(new URLSearchParams(location.search).get('v') || '1');
+const TITOLI = {
+  1: ['Quanto spesso la borsa', 'ti lascia più povero?'],
+  2: ['Il debito è un problema', 'di chi ha poco?'],
+  3: ['Obiettivo vicino:', 'cosa conta di più?'],
+  4: ["L'oro è più tranquillo", 'della borsa?'],
+  5: ['Con i figli il margine', 'si stringe?'],
+  6: ['Tenere i soldi al sicuro', 'li fa crescere?'],
+  7: ['Dopo i sessantacinque', 'si è più poveri?'],
+  8: ['Dopo un crollo', 'basta un rialzo uguale?'],
+  9: ['Rate con la carta', 'o prestito?'],
+  10: ['Quanto costeranno', 'le cose tra dieci anni?'],
+};
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const B = 940, X0 = 108, W = 864;
+const box = (x, y, w, h, s, c) => { seg(x, y, x + w, y, s, c); seg(x + w, y, x + w, y + h, s, c); seg(x + w, y + h, x, y + h, s, c); seg(x, y + h, x, y, s, c); };
+const tri = (x, y, s, c) => poly([[x, y], [x + s, y + s / 2], [x, y + s]], c);
+// Repertorio Bauhaus più ricco (proposta 15/12): anelli, spicchi, archi, piani inclinati, area spazzata, fantasma. Aree in scala.
+const path = (d, f) => add(`<path d="${d}" fill="${f}"/>`);
+const ring = (cx, cy, r, w, c) => add(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`);
+const croce = (x, y, c) => { seg(x - 12, y, x + 12, y, 2, c); seg(x, y - 12, x, y + 12, 2, c); };
+const pt = (cx, cy, r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+const spicchio = (cx, cy, r, a0, a1, f) => { const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1); path(`M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1},${y1} Z`, f); };
+const semi = (cx, cy, r, su, f) => path(`M${cx - r},${cy} A${r},${r} 0 0 ${su ? 1 : 0} ${cx + r},${cy} Z`, f);
+const ORO = [48.8,73.0,66.1,-24.8,-4.1,22.6,37.0,126.5,15.2,-32.6,15.6,-16.8,-19.4,6.0,19.0,24.5,-15.3,-2.8,-3.1,-8.6,-5.7,17.7,-2.2,1.0,-4.6,-21.4,-0.8,0.9,-5.4,0.7,25.6,19.9,4.6,17.8,23.2,31.9,4.3,25.0,29.2,12.0,5.7,-27.6,0.1,-12.1,8.1,12.7,-0.9,19.1,24.2,-3.8,0.5,13.3,26.0,66.2];
+const BOR = [18.8,-14.3,-25.9,37.0,23.8,-7.0,6.5,18.5,31.7,-4.7,20.4,22.3,6.1,31.2,18.5,5.8,16.5,31.5,-3.1,30.2,7.5,10.0,1.3,37.2,22.7,33.1,28.3,20.9,-9.0,-11.8,-22.0,28.4,10.7,4.8,15.6,5.5,-36.6,25.9,14.8,2.1,15.9,32.1,13.5,1.4,11.8,21.6,-4.2,31.2,18.0,28.5,-18.0,26.1,24.9,17.7]; // Damodaran 1972-2025 (D-I13.1-001)
+if (v === 1) { // dischi in scala d'area delle quote in perdita reale (1, 5, 10, 15, 20, 30 anni), tangenti alla linea del tempo
+  const q = [30.8, 18.9, 11.2, 4.4, 0.06, 0], R = 150; let x = X0 + 10;
+  q.forEach((p, i) => { const r = R * Math.sqrt(p / 30.8); if (r > 1) disc(x + r, B - r, r, P.manca); else croce(x + 14, B - 40, P.crema); x += Math.max(2 * r, 28) + 34; });
+  seg(X0, B + 3, X0 + W, B + 3, 5, P.crema); tri(X0 + W - 40, B + 24, 40, P.perno);
+} else if (v === 2) { // un cerchio del debito: spicchio 85% (metà più ricca) e 15%
+  const cx = 540, cy = 620, r = 330, a0 = -Math.PI / 2;
+  spicchio(cx, cy, r, a0, a0 + 2 * Math.PI * 0.85, P.protagonista); spicchio(cx, cy, r, a0 + 2 * Math.PI * 0.85, a0 + 2 * Math.PI, P.campo); croce(cx, cy, P.crema);
+} else if (v === 3) { // obiettivo: il quadrato resta; gli interessi sono un triangolo sottile in cima (7,4% dell'area)
+  const L = 600, x = (1080 - L) / 2, h = 2 * 0.0741 * L;
+  rect(x, B - L, L, L, P.protagonista); poly([[x, B - L], [x + L, B - L], [x + L, B - L + h]], P.perno); box(x + 1.5, B - L + 1.5, L - 3, L - 3, 3, P.crema);
+} else if (v === 4) { // un semicerchio per anno (1972-2025, 3 file da 18): sopra la linea gli anni in guadagno, sotto in perdita (rosa)
+  const r = 20, step = 46;
+  [[ORO, 300, P.perno], [BOR, 690, P.protagonista]].forEach(([R, y0, c]) => { for (let row = 0; row < 3; row++) { const y = y0 + row * 100; seg(X0, y, X0 + W, y, 2, P.crema); for (let j = 0; j < 18; j++) { const p = R[row * 18 + j]; semi(X0 + 40 + j * step, y, r, p >= 0 ? 1 : 0, p >= 0 ? c : P.manca); } } });
+} else if (v === 5) { // tre archi pieni (semicerchi) sulla linea di base, area 21, 37, 43
+  const rr = p => 150 * Math.sqrt(p / 43); let x = X0 + 20;
+  [20.7, 36.7, 42.5].forEach(p => { const r = rr(p); semi(x + r, B, r, 1, P.manca); x += 2 * r + 30; });
+  seg(X0, B + 3, X0 + W, B + 3, 5, P.crema);
+} else if (v === 6) { // il disco nominale (2.578) esce dal quadro; dentro, il fantasma dei 100 e il disco reale 137
+  const r1 = 112, rN = r1 * Math.sqrt(25.78), rR = r1 * Math.sqrt(1.369), cx = 380, cy = 720;
+  disc(cx + rN * 0.55, cy - rN * 0.35, rN, P.campo); disc(cx, cy, rR, P.protagonista); ring(cx, cy, r1, 4, P.crema); croce(cx, cy, P.suPieno || '#0F2929');
+} else if (v === 7) { // tre cerchi (19, 17, 19) e due quarti di cerchio del reddito tipico (Italia 1,00; UE 0,91)
+  const r = k => 120 * Math.sqrt(k / 19);
+  disc(240, 440, r(18.6), P.campo); disc(540, 440, r(17.2), P.protagonista); disc(840, 440, r(19.3), P.perno);
+  const q = k => 300 * Math.sqrt(k); spicchio(X0 + 60, B, q(1), -Math.PI / 2, 0, P.protagonista); spicchio(X0 + 460, B, q(0.91), -Math.PI / 2, 0, P.campo);
+  seg(X0, B + 3, X0 + W, B + 3, 5, P.crema);
+} else if (v === 8) { // piano inclinato del crollo e pendenze di risalita; linea crema del punto di partenza
+  const L = [100, 63.4, 79.9, 91.7, 93.7, 108.6], k = 6, w = 150, x0 = X0 + 40, top = B;
+  const Y = p => top - p * k + 100 * k - 560 + 200;
+  for (let i = 0; i < 5; i++) { const xa = x0 + i * w, xb = xa + w, ya = Y(L[i]), yb = Y(L[i + 1]); poly([[xa, ya], [xb, yb], [xb, B], [xa, B]], i === 0 ? P.manca : (i === 4 ? P.protagonista : P.campo)); }
+  seg(X0, Y(100), X0 + W, Y(100), 4, P.crema); disc(x0 + 5 * w - 30, Y(108.6) - 30, 30, P.perno);
+} else if (v === 9) { // due triangoli: base = un anno, altezza = tasso; area = interessi (186, 278)
+  const b = 380, k = 38;
+  poly([[X0 + 10, B], [X0 + 10 + b, B], [X0 + 10 + b, B - k * 9.29]], P.campo);
+  poly([[X0 + 30 + b + 40, B], [X0 + 30 + 2 * b + 40, B], [X0 + 30 + 2 * b + 40, B - k * 13.89]], P.manca);
+  seg(X0, B + 3, X0 + W, B + 3, 5, P.crema);
+} else { // area spazzata: quarti di cerchio annidati (13.626, 13.439, 12.190) sul contorno dei 10.000, e la lancetta
+  const cx = X0 + 40, cy = B, k = 640 / Math.sqrt(13626);
+  [[13626, P.manca], [13439, P.perno], [12190, P.campo]].forEach(([e, c]) => spicchio(cx, cy, k * Math.sqrt(e), -Math.PI / 2, 0, c));
+  const r0 = k * 100; add(`<path d="M${cx},${cy - r0} A${r0},${r0} 0 0 1 ${cx + r0},${cy}" fill="none" stroke="${P.crema}" stroke-width="4"/>`);
+  seg(cx, cy, cx + 640 * Math.cos(-0.35), cy + 640 * Math.sin(-0.35), 5, P.crema); croce(cx, cy, P.crema);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size, larg: Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
