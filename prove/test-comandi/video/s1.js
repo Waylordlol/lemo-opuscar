@@ -42,13 +42,13 @@ export function scena(t) {
   const dx = lerp(0, 352 - X, mov(ph(t, 25.0, 26.2)));        // la figura scivola a destra per fare posto ai risparmi
   const x0 = X + dx, y0 = B - S0;
   // —— 1 · il quadratino di 1.200 € e il quadrato da 270.000 che cresce con la voce ——
-  const ks = k(t, 1.12, 7.6, 0.4);
+  const ks = k(t, 0.3, 7.6, 0.4);
   if (ks > 0) rect(x0, B - s1 * ks, s1 * ks, s1 * ks, P.perno);
-  scritta(t, 1.4, x0 + s1 + 16, B - 6, 22, 600, 'AL MESE', { out: 5.0, di: 0.3 });
+  scritta(t, 1.12, x0 + s1 + 16, B - 6, 22, 600, 'AL MESE', { out: 5.0, di: 0.3 });
   const g = voce(t, 5.32, 6.56), sv = mov(ph(t, 13.4, 14.0));  // cresce, poi si svuota (resta il contorno)
   const sg = lerp(s1, S2, rev(g));
   if (g > 0 && sv < 1) rect(x0, B - sg * (1 - sv), sg, sg * (1 - sv), P.protagonista);
-  traccia(t, 5.32, 6.8, x0, B - S2, S2, S2, 3, P.secondario);   // il contorno da 270.000 resta come riferimento
+  traccia(t, 0.3, 6.8, x0, B - S2, S2, S2, 3, P.secondario);   // il contorno da 270.000 resta come riferimento
   // —— 2 · la linea del tempo, lunga quanto il lato da 330.000: 65 → 86,4 anni ——
   linea(t, 8.4, 12.8, x0, B + 14, x0 + S0, B + 14, 5, P.crema, 18.8, 19.5);
   for (let i = 1; i <= 21; i++) linea(t, 8.4 + i * 0.2, 8.7 + i * 0.2, x0 + i * CW, B + 14, x0 + i * CW, B + 30, 2, P.crema, 18.8, 19.5);
