@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover test comandi 15/12/2026 «Quanto vale davvero una pensione»: figura conclusiva del video (risparmi accanto alla pensione, un contorno solo). 1080×1440, titolo Manrope 800 crema, niente numeri.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = { 1: ['Quanto vale davvero', 'una pensione'] };
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const X = 108, TOP = 300, BOT = 980, W = 864;
+const box = (x, y, w, h, s, c) => { seg(x, y, x + w, y, s, c); seg(x + w, y, x + w, y + h, s, c); seg(x + w, y + h, x, y + h, s, c); seg(x, y + h, x, y, s, c); };
+{   // stessa geometria del video, spostata di 24 px: contorno 864×632 in alto, pensione (campo 556 + verde 499), risparmi perno 180
+  const S0 = 556, S2 = 499, OX = 108, OY = 320, PX = OX + 268, B = OY + 60 + S0;
+  rect(PX, B - S0, S0, S0, P.campo); rect(PX, B - S2, S2, S2, P.protagonista);
+  box(PX + 1.5, B - S0 + 1.5, S0 - 3, S0 - 3, 3, P.crema);
+  rect(OX + 20, B - 180, 180, 180, P.perno);
+  box(OX, OY, 864 - 24, S0 + 76, 3, P.secondario);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
