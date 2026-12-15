@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;src:url(/prove/video-abaco-breve/lib/Manrope.ttf) format('truetype');font-weight:200 800}
+html,body{margin:0;padding:0;background:#0F2929;overflow:hidden}
+svg{display:block;font-family:Manrope;font-variant-numeric:tabular-nums}
+</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg"></svg>
+<script type="module">
+// Cover test comandi 15/12/2026 «Quanto vale davvero una pensione»: figura conclusiva del video (risparmi accanto alla pensione, un contorno solo). 1080×1440, titolo Manrope 800 crema, niente numeri.
+import { P, begin, out, add, rect, disc, poly, seg, larghezza, esc } from '/prove/video-abaco-breve/lib/abaco.js';
+const v = new URLSearchParams(location.search).get('v') || '1';
+const TITOLI = { 2: ['Quanto pesa un costo', 'che sembra piccolo?'], 3: ['Smettere di risparmiare', "a quarant'anni?"] };
+const svg = document.getElementById('s');
+svg.setAttribute('width', 1080); svg.setAttribute('height', 1440); svg.setAttribute('viewBox', '0 0 1080 1440');
+await Promise.all([500, 600, 800].map(p => document.fonts.load(`${p} 100px Manrope`)));
+begin(); rect(0, 0, 1080, 1440, P.fondo);
+const X = 108, TOP = 300, BOT = 980, W = 864;
+const box = (x, y, w, h, s, c) => { seg(x, y, x + w, y, s, c); seg(x + w, y, x + w, y + h, s, c); seg(x + w, y + h, x, y + h, s, c); seg(x, y + h, x, y, s, c); };
+if (v === '2') {   // figura conclusiva del video 2: quadrato dei 43.000 con la fascia dei costi, dentro il contorno dei versati
+  const L = 640, x0 = (1080 - L) / 2, B = 960, S2 = L * Math.sqrt(24273 / 43219), S10 = L * Math.sqrt(10000 / 43219);
+  rect(x0, B - L, L, L, P.manca); rect(x0, B - S2, S2, S2, P.protagonista);
+  box(x0 + 1.5, B - L + 1.5, L - 3, L - 3, 3, P.crema); box(x0 + 2, B - S10 + 2, S10 - 4, S10 - 4, 4, P.crema);
+} else {           // figura conclusiva del video 3: due quadrati (versato + crescita) e le linee degli anni
+  const k = 1.2, B = 920, A = { x: 122, v: 182.5 * k, f: 348 * k }, C = { x: 122 + 348 * k + 48, v: 235.7 * k, f: 307.4 * k };
+  for (const Q of [A, C]) { rect(Q.x, B - Q.f, Q.f, Q.f, P.campo); rect(Q.x, B - Q.v, Q.v, Q.v, P.protagonista); box(Q.x + 1.5, B - Q.f + 1.5, Q.f - 3, Q.f - 3, 3, P.crema); }
+  rect(A.x, B + 26, A.f, 7, P.perno); rect(C.x, B + 26, A.f * 25 / 40, 7, P.perno);
+}
+const T = TITOLI[v]; let size = 100;
+while (size > 80 && Math.max(...T.map(l => larghezza(l, size, 800, -0.04 * size))) > 864) size -= 2;
+T.forEach((l, i) => add(`<text x="108" y="${1146 + i * Math.round(size * 1.08)}" font-size="${size}" font-weight="800" letter-spacing="${(-0.04 * size).toFixed(2)}" fill="${P.crema}">${esc(l)}</text>`));
+svg.innerHTML = out();
+window.FIT = { size }; window.DUR = 1; window.render = () => {}; window.READY = true;
+</script></body></html>
